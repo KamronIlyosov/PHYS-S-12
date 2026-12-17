@@ -1,129 +1,59 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Before the grasp — Kamron Ilyosov</title>
-<meta name="description" content="Explore 648 gripper placements on a measured quadrotor airflow map. A computational experiment in keeping a lightweight object still before contact.">
-<meta property="og:title" content="Before the grasp — Kamron Ilyosov">
-<meta property="og:description" content="Can a drone reach a light object without blowing it away? Test 648 gripper placements on a measured airflow map.">
-<meta property="og:image" content="https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/assets/flight.png">
-<meta property="og:image:alt" content="An angled gripper reaches between two fast jets of outwash.">
-<meta name="theme-color" content="#111416">
-<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="app.css">
+  <meta charset="UTF-8">
+  <title>Drone airflow research — Kamron Ilyosov</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A short preview of my ongoing research on how air from a drone can tip an object before pickup.">
+  <meta property="og:title" content="What am I actually testing? — Kamron Ilyosov">
+  <meta property="og:description" content="Watch a drone circle a 15 g cylinder without getting any closer. Can its airflow knock it over?">
+  <meta property="og:image" content="https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/flight.jpg">
+  <link rel="stylesheet" href="../style.css?v=2">
+  <link rel="stylesheet" href="./preview.css">
+  <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
+  <script defer src="./player.js"></script>
 </head>
 <body>
-<svg style="position:absolute;height:0;width:0" aria-hidden="true"><defs>
-<symbol id="ext" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-<symbol id="reset" viewBox="0 0 24 24"><path d="M4 10A8.4 8.4 0 1 1 6 18M4 4v6h6"/></symbol>
-<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3v18l15-9z"/></symbol>
-<symbol id="pause" viewBox="0 0 24 24"><path d="M8 4v16M16 4v16" stroke-width="4"/></symbol>
-<symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V3h6M15 3h6v6M21 15v6h-6M9 21H3v-6"/></symbol>
-<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M2 12h5M17 12h5M12 2v5M12 17v5"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/></symbol>
-<symbol id="tune" viewBox="0 0 24 24"><path d="M2 7h4M11 7h11M2 17h11M18 17h4"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
-<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 14v6h16v-6"/></symbol>
-<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
-</defs></svg>
-<header><div class="top">
-<a class="brand" href="../"><img src="assets/mark.svg" alt="" width="29" height="29">Kamron Ilyosov</a>
-<nav><a href="#experiment" class="here">Simulator</a><a href="#study">Findings</a><a href="#method">Method</a></nav>
-<a href="../" class="home">Portfolio <svg><use href="#ext"/></svg></a>
-</div></header>
-<main>
-<section id="experiment">
-<div class="stage" id="stage">
-<div class="intro"><h1>Before the grasp</h1>
-<p>Can a drone reach a light object without blowing it away?</p>
-<button id="watch" class="watch"><svg><use href="#play"/></svg>Play the comparison <span>20 s</span></button></div>
-<div id="viewport" role="img" aria-label="A quadrotor above a measured airflow map. A virtual arm reaches toward a small cylinder. Drag to orbit. Choose a point on the outer map to move the gripper."></div>
-<div id="viewbar">
-<div class="set"><button class="on" id="orbit" aria-pressed="true">3D</button><button id="plan" aria-pressed="false">Top</button></div>
-<div class="set"><button id="toggleFlow" class="ico" title="Pause motion" aria-label="Pause motion"><svg><use href="#pause"/></svg></button><button id="expand" class="ico" title="Expand view" aria-label="Expand view"><svg><use href="#fit"/></svg></button></div></div>
-<div id="callout" aria-hidden="true"><div class="leader"></div><div class="caption"><span id="callLabel">Target</span><strong id="callMass"></strong><span id="callStatus"></span></div></div>
-<div class="stageFoot">
-<div class="key"><span class="micro">Radial airflow <span>m/s</span></span><div class="ramp"></div><div class="ramptext"><span>&lt;2.45</span><span>4.9</span><span>≥6.86</span></div></div>
-<div class="camHint"><span id="hint">Click to place · Drag to orbit</span><button class="ico" id="recenter" title="Reset camera" aria-label="Reset camera"><svg><use href="#reset"/></svg></button></div>
-</div>
-<div id="show" hidden><div class="showText"><span id="step"></span><strong id="line"></strong></div><button id="skip" class="ico" aria-label="End comparison"><svg><use href="#close"/></svg></button><div id="elapsed"></div></div>
-</div>
-<aside class="controls">
-<div class="asideHead"><h2>Test a placement</h2><button id="resetAll" aria-label="Reset all settings"><svg><use href="#reset"/></svg> Reset</button></div>
-<div class="presets"><button data-preset="straight"><i></i>Straight</button><button data-preset="angled" class="on"><i></i>Angled</button></div>
-<div class="sliders">
-<div class="input"><label for="a">Mount angle</label><output id="av" for="a"></output><input id="a" type="range" min="0" max="355" step="5" value="30"></div>
-<div class="input"><label for="r">Horizontal reach</label><output id="rv" for="r"></output><input id="r" type="range" min="330" max="418" step="11" value="330"></div>
-<div class="input"><label for="mass">Object mass</label><output id="massv" for="mass"></output><input id="mass" type="range" min="1" max="60" value="15"></div>
-</div>
-<details id="advanced"><summary><svg><use href="#tune"/></svg>Model settings<span id="modified"></span></summary>
-<div class="extras">
-<label>Static friction μ<select id="mu"><option>0.20</option><option selected>0.30</option><option>0.40</option></select></label>
-<label>Drag coefficient<select id="cd"><option>0.7</option><option selected>1.0</option><option>1.3</option></select></label>
-<label>Position error<select id="error"><option value="0">0 mm</option><option value="5" selected>5 mm</option><option value="10">10 mm</option></select></label>
-<label>Mount error<select id="mis"><option value="0">0°</option><option value="1">1°</option><option value="2">2°</option></select></label>
-<label>Area check<select id="foot"><option value="0">Center</option><option value="20">Full radius</option></select></label>
-<label>Map alignment<select id="shifts"><option value="1">±2 px</option><option value="0">Nominal</option></select></label>
-<p>The cylinder is 40 mm wide and 88 mm tall. The rotor plane is fixed at 176 mm. <a href="#method">Model limits ↓</a></p>
-</div></details>
-<div id="balance"><div>Outward drag <output id="loadN"></output></div><div>Friction limit <output id="friction"></output></div></div>
-<div id="result" aria-live="polite"><span class="micro" id="verdict"></span>
-<div id="threshold"></div><p id="explain"></p>
-</div>
-<div class="task">
-<button id="optimize"><svg><use href="#target"/></svg>Find shortest reach</button>
-<p id="optNote" role="status"></p>
-</div>
-</aside>
-</section>
-<div class="strip"><div class="track"><span class="stripLeft"><a href="#study">Explore the study <span>↓</span></a></span><span>Measured airflow <i>/</i> Modeled stability</span><a href="#data" class="dataLink">Wolf et al. (2024) &nbsp; Fig. 20b</a><button id="share"><svg viewBox="0 0 24 24"><path d="M9 14.5a5 5 0 0 1 0-7l4-4a5 5 0 0 1 7 7l-2 2M15 9.5a5 5 0 0 1 0 7l-4 4a5 5 0 0 1-7-7l2-2"/></svg><span>Copy setup link</span></button></div></div>
-<section id="study" class="paper"><div class="wrap">
-<div class="chapter"><div class="side"><span class="num">01</span> Observation</div>
-<div><h2>A 30° turn can beat a longer arm.</h2>
-<p class="large">In a drone pickup experiment, researchers had to add weight to an empty bottle to keep it from blowing away. What if the gripper reached in from a different direction instead?</p>
-<p>My earlier ground-effect work asked how thrust changes near a surface. That led me to compare the force of the air with the friction holding an object still. Here the question runs in reverse. For each position, how light can the same container be before the model predicts it could start to move?</p>
-<p>On this map, air spreads along the ground in narrow jets between the rotors. Moving the pickup point 30° around the aircraft takes it out of a fast jet at the two reaches shown. Each design would put the aircraft in a different position over the same object. The display keeps the aircraft centered. Yawing the whole drone while keeping a fixed gripper on target would leave that target in the same part of the wake.</p>
-</div></div>
-<div class="comparison" id="pairs"></div>
-<p class="figureNote">Four placements of the same 15 g object on one measured flow field. Select one to load it in the simulator. The thresholds assume 5 mm position error and the default model settings.</p>
-<div class="resultText"><h3>Why 15 grams?</h3><div><p>Of seven masses tested, only 15 g showed this split across all nine combinations of drag and friction. At 30° and 330 mm the cylinder passed. Straight ahead, it failed at all nine reaches. That made 15 g a useful example to highlight after the sweep.</p><p>There’s a catch. The main test estimates force at the center of the object. Widen the search to include its entire 20 mm radius and the gaps in the published colors make this angled result unresolved.</p><button class="subtle" id="fullRadius">Try the wider area <svg><use href="#ext"/></svg></button></div></div>
-</div></section>
-<section class="paper" id="sweep"><div class="wrap"><div class="chapter">
-<div class="side"><span class="num">02</span> Placement search</div>
-<div><h2>Where would you mount it?</h2><p class="large">Nine reaches. Seventy-two bearings. Each square is one possible gripper position. Select a square, then change the mass or positioning error to see which choices survive.</p>
-<p>A position passes only when the object clears the highest modeled stability threshold throughout the error region and fits inside the jaws. Missing data can prevent a decision. A known overload anywhere in the region is enough to rule a position out.</p></div></div>
-<div class="sweepTools"><label>Object mass <select id="gridMass"></select></label><label>Position error <select id="gridErr"><option value="0">0 mm</option><option selected value="5">5 mm</option><option value="10">10 mm</option></select></label><button class="subtle" id="export"><svg><use href="#download"/></svg>Export 648 placements</button></div>
-<div class="plothead"><span class="micro">Reach (mm) / angle (°)</span><div id="counts"></div></div>
-<div class="plotwindow" tabindex="0" aria-label="Scrollable map of all 648 placements"><div id="grid"></div></div>
-<div class="selected"><span id="picked"></span><button id="load">Load placement <svg><use href="#ext"/></svg></button></div>
-<p class="figureNote" id="gridNote"></p>
-<p class="context">With default settings, a 15 g cylinder clears the model at 330 mm and 30°. At the same bearing, adding 44 mm of reach leaves it in the same airflow band. At 0°, neither reach passes. For 15 g there’s no passing forward reach to subtract. At 40 g and 60 g, the shortest forward reach that passes is 363 mm. Allowing other angles reduces that to 330 mm, a 33 mm difference on this grid.</p>
-</div></section>
-<section class="paper" id="learning"><div class="wrap">
-<div class="chapter"><div class="side"><span class="num">03</span> Reconstruction</div><div>
-<h2>Can a model pick a spot with fewer measurements?</h2>
-<p class="large">Hide most of the directions, choose a mount, then reveal the complete map. Five methods get exactly the same readings.</p>
-<p>The regression model fits a series of sine and cosine waves. With 48 directions and no extra allowance, 27 choices landed at the same position. Just 13 of 104 pixels there had no exact color match. Change the edge rule below and the number of verified choices jumps from 1 to 25. Nearest neighbor and linear interpolation each passed all 28 using the same two positions.</p></div></div>
-<div class="sweepTools"><label>Directions <select id="rays"><option>12</option><option>24</option><option selected>48</option></select></label><label>Allowance <select id="pad"><option value="0">None</option><option value="1">Holdout error</option></select></label><label>Color edges <select id="edges"><option value="0">Exact only</option><option value="1">Bracket blends</option></select></label></div>
-<div id="mlTable"></div><div class="legend" id="mlLegend"></div>
-<p id="mlStory"></p>
-<p class="figureNote">Each row covers seven masses and four rotations of the sampling grid. These are 28 related decisions on one map. The sparse search excludes the shortest and longest reaches, leaving 341–407 mm. Error is the average absolute difference in color bands on unsampled bearings of the lower map. Full details are in the research files.</p>
-</div></section>
-<section class="paper" id="method"><div class="wrap"><div class="chapter"><div class="side"><span class="num">04</span> Method</div><div>
-<h2>How the simulator works</h2>
-<p class="large">The wind map comes from a published laboratory test of a hovering quadcopter. The gripper, container and stability estimates are computational.</p>
-<details open><summary>Where the airflow comes from</summary><p>Wolf and colleagues measured a 915 g Mavic 2 Pro with 110 mm rotor radius. The simulator samples the published contour bands at 44 mm above the floor, one quarter of the hover height. The reference speed is 4.9 m/s. The display recolors the measured radial component. Animated streaks indicate outward direction, with timing exaggerated for visibility. They aren’t tracked particles or a simulation of vertical flow.</p><p>The cutout under the aircraft, nonmatching colors and unmeasured regions carry no values. The search uses only the outer region, beyond 2.67 rotor radii. The original grid was roughly 5 mm. The airframe and arm illustrate placement. Only the endpoint is tested. The model does not check arm clearance or flight balance. Angles and reach snap to the closest settings when you select a point on the map. No new airflow is computed when the gripper changes.</p></details>
-<details><summary>Sliding, tipping and alignment</summary><p>For a rigid cylinder with projected area A, the model estimates horizontal drag D from mean outward radial speed U. It checks the mass needed to withstand both sliding and tipping.</p>
-<p class="formula">D = ½ ρ C<sub>d</sub> A U²<br>m<sub>min</sub> = max(D / μ, D z / b) / g</p>
-<p>Air density is 1.20 kg/m³, area is 0.00352 m², gravity is 9.81 m/s² and the load acts 44 mm above a base of radius 20 mm. The live force readout compares the highest estimated drag over the sampled region with the static friction limit μmg. Both are in millinewtons. For the three tested friction coefficients, sliding sets the stricter threshold. The default drag coefficient is 1.0 and the friction coefficient is 0.30. These are assumptions. A 64 mm opening gives 12 mm of center clearance. A mounting error δ adds up to 2r sin(|δ|/2) of offset at reach r.</p><p>The interval reflects the width of the color bands. It has no statistical confidence level. The lowest band includes speeds below 2.45 m/s, including possible inward flow, which is treated as zero outward speed. The fastest band has no finite upper bound. The model omits lift, shear across the object, gusts, the arm’s aerodynamic effects and flight dynamics. It does not establish grasp success or actual displacement.</p></details>
-<details><summary>How uncertainty changes the search</summary><p>For each pose the calculation includes every pixel cell touched by the error disk. By default it also shifts the map origin by two pixels in each axial direction. Both limits of the largest observed band are retained. A missing pixel prevents a pass. The full-radius check widens the disk by 20 mm as a sensitivity test.</p><p>At the default settings, 397 of 648 positions have at least one unrecognized pixel. Many sit at color transitions. The optimizer chooses the shortest passing reach, then the lowest upper mass threshold, then the smallest numeric angle. A physical design would still need clearance and trim checks. A few example positions are intentionally close to the limit. For instance, at 374 mm straight ahead, a 30 g cylinder lands inside the estimated 29.12–33.77 g band, so its status stays unresolved.</p></details>
-<details><summary>What was fitted and how it was tested</summary><p>We sampled radial lines at nine distances in the digitized figure. Four contiguous angular sectors were withheld in turn to select harmonic order and ridge penalty. The alternative edge rule retains both neighboring bands for a blended pixel only when its immediate neighborhood contains exactly two consecutive bands and the color matches a blend to within two RGB levels per channel. This only changes how the frozen choices are scored. The optional allowance expands a prediction using the largest out-of-sector residual. It is a stress test. Recommendations were written before scoring them against the full field.</p><p>Both source maps had already been inspected. This retrospective test is about reconstructing missing directions on one aircraft. The second map, measured 88 mm above the floor, is used only to check reconstruction. No object result is inferred across heights.</p></details>
-</div></div>
-<div class="dataFoot" id="data"><div><h3>Reproduce the study</h3><p>Python code, a worked notebook, digitized readings, model comparisons and tests.</p></div><a class="file" href="research.zip" download><svg><use href="#download"/></svg>Research files (.zip)</a></div>
-<div class="sources"><h3>Sources &amp; credits</h3>
-<p>Airflow derived from <a href="https://doi.org/10.1007/s00348-024-03880-3">C. Christian Wolf, Daniel Schanz, Clemens Schwarz, Alexander Heintz, Johannes Bosbach, Tobias Strübing &amp; Andreas Schröder (2024), Fig. 20</a>. © The authors, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The published panels were digitized, cropped to the study area and recolored. <a href="https://elib.dlr.de/223206/1/ELIB-Eintrag-2024-WolfCh-223206-PaperPublished.pdf#page=13">View the original experiment ↗</a></p>
-<p>Related work includes <a href="https://doi.org/10.1109/ROBOSOFT60065.2024.10521918">Cheung et al. on the bottle trial</a>, <a href="https://doi.org/10.1109/LRA.2023.3325759">Zhang et al. on rotorwash-aware motion planning</a> and <a href="https://www.mdpi.com/2226-4310/13/6/511">Jiang et al. on long-reach manipulators</a>.</p>
-<p>This computational extension of Kamron Ilyosov’s rotor disturbance study used OpenAI Codex for research, data extraction, modeling, software, graphics, writing and testing. It does not report new physical trials. <a href="https://github.com/KamronIlyosov/PHYS-S-12/tree/main/before-the-grasp">Browse source ↗</a></p></div>
-</div></section>
-</main><footer><a href="../">← Kamron Ilyosov</a><a href="#experiment">Back to simulator ↑</a></footer>
-<noscript>Enable JavaScript to explore the placement simulator. The research files and method are available below.</noscript><script defer src="app.js"></script>
-</body></html>
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-brand">PS70<span class="dot">·</span>2025</a>
+      <nav class="nav-links">
+        <a href="../index.html#work">Work</a>
+        <a href="../about.html">About</a>
+        <a href="../13_finalproject/index.html" class="cta">Final Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page flight-preview">
+    <p class="page-eyebrow">Ongoing research · A quick preview</p>
+    <h1>What am I actually testing?</h1>
+    <p class="page-sub">Can a drone blow over the object it’s trying to pick up? I used published airflow data to calculate when a 15 g cylinder would tip on a high-grip pad.</p>
+
+    <div class="flight-screen" data-flight="ready">
+      <video poster="./flight.jpg" src="./flight.mp4" controls muted playsinline preload="none"
+        aria-label="A simulation of a drone flying around a 15 gram cylinder. At five degrees off center the cylinder stays upright. Directly in front of the drone it tips over in slow motion.">
+        <a href="./flight.mp4">Watch the 13-second simulation</a>
+      </video>
+      <button type="button" hidden aria-label="Play simulation, 13 seconds">
+        <span class="flight-button">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.9a1 1 0 0 1 1.5-.9l11.9 7.1a1 1 0 0 1 0 1.8L5.5 18a1 1 0 0 1-1.5-.9z"/></svg>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+          <span data-label>Play simulation</span>
+        </span>
+        <time datetime="PT13S">0:13</time>
+      </button>
+      <span data-progress aria-hidden="true"></span>
+      <a hidden data-fallback href="./flight.mp4">Open the simulation video ↗</a>
+    </div>
+
+    <p class="result"><strong>The drone stays 38.5 cm away.</strong> In the model, the cylinder stays upright 5° off center. Just 3.4 cm along the arc, stronger airflow directly ahead tips it over.</p>
+    <p class="followup">Next, I’ll check these predictions at over 100 positions on my test stand.</p>
+    <div class="flight-links">
+      <a href="https://doi.org/10.1007/s00348-024-03880-3">Airflow data ↗</a>
+      <a href="https://github.com/KamronIlyosov/PHYS-S-12/tree/main/before-the-grasp">Model &amp; test plan ↗</a>
+      <small>AI-assisted simulation</small>
+    </div>
+  </main>
+</body>
+</html>

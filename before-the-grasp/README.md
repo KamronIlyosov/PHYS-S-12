@@ -1,36 +1,47 @@
 # Before the grasp
 
-[Open the placement simulator](https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/) · [Play the 20-second comparison](https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/?demo=1) · [Download the calculations](https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/research.zip)
+[Watch the 13-second research preview](https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/?demo=1) · [Stand protocol](source/stand/README.md) · [Comparison table](source/stand/stand-comparison.csv)
 
-A computational extension of Kamron Ilyosov’s study of how a drone disturbs objects before contact. Select an angle and horizontal reach, then compare the required mass against the cylinder’s mass. All decisions are static screening estimates. There are no new flights, parcel tests, dynamic CFD calculations, or experimentally verified pickups here.
+Can a drone's own airflow knock over the object it's trying to pick up? The preview compares two nearby hover positions. The drone moves around an upright 15 g cylinder at a fixed horizontal radius of 385 mm. The cylinder starts 5° off the drone's forward axis in the final comparison. A 33.6 mm move puts it straight ahead.
 
-## Try three cases
+| Cylinder bearing | Mean outward speed at the center | Estimated drag | Model prediction |
+|---|---:|---:|---|
+| 5° | 4.90–5.39 m/s | 50.7–61.4 mN | Stays upright |
+| 0° | 6.37–6.86 m/s | 85.7–99.4 mN | Starts to tip |
 
-- [15 g, straight ahead at 374 mm](https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/?mass=15&r=374&a=0). The model flags possible sliding.
-- [15 g, at 330 mm and 30°](https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/?mass=15&r=330&a=30). The mass clears the interval.
-- [The same design with a wider sample](https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/?mass=15&r=330&a=30&foot=20). Missing colors prevent a decision.
+For this particular cylinder and pad, gravity resists tipping up to a horizontal load of **66.9 mN** at mid-height. Static friction allows 117.7 mN before sliding. The modeled tipping speed is about 5.63 m/s. The two positions straddle that threshold. Five degrees is the comparison spacing. The angle at which a real object starts moving remains unmeasured.
 
-Drag to orbit, click or tap the outer airflow map to snap to a position, or use the sliders. Top view holds the forward axis to the right. The optimizer enumerates 648 placements, then breaks ties by mass margin and bearing. The four controls, search grid, CSV export and sparse comparison are interactive. The model runs locally in the browser. No external AI service or telemetry is required.
+## What the film shows
 
-## Run and reproduce
+The page plays a precomputed simulation. The source data are a published hover map for a 915 g quadcopter, 176 mm rotor height and 44 mm measurement height. [The flight code](source/preview/flight.js) checks 12 nominal center samples from 55° down to 0°. It takes the first tipping prediction into [a two-dimensional rigid-body calculation](source/preview/tip.js). The last move is shown in close-up. The fall is slowed by a factor of six.
 
-The deployable page is already built. Serve this directory with `python3 -m http.server 8000` and open `http://localhost:8000/`. The research archive includes the derived data, Python scripts, tests, notebook and instructions. The readable JavaScript modules and an uncompressed copy of the study are under `source/`.
+The 40 mm wide, 88 mm tall cylinder is modeled as uniform and rigid. The pad is an assumed high-grip surface with static and kinetic friction coefficients of 0.80 and 0.60. At a static coefficient of 0.30 the same model predicts sliding first. The preview uses the midpoint of the final velocity band and a constant, uniform horizontal flow during the fall. Drag acts at the center and varies with face area, speed and tilt. Contact and friction impulses are solved at 4,800 steps per second. The model omits lift, gusts and changes in the wake caused by the object.
 
-To rebuild the browser bundle from here with Node.js and npm, use the following commands in a clean copy.
+The connecting flight and luminous streamlines illustrate the setup. The calculation uses separate hover readings. It does not reconstruct the unsteady flow of a moving aircraft. The source figure has finite color bands, and neighboring positions on one image are related. At 5°, expanding the check to a 5 mm radius already includes missing colors and a speed band spanning the tipping threshold. That wider test is unresolved even before allowing for image alignment. The nominal example is sensitive to that choice.
+
+## Planned physical comparison
+
+The [144-position worksheet](source/stand/stand-comparison.csv) covers 72 bearings on each of two rings, at 330 and 385 mm. It contains 114 predictions below threshold, 14 tipping onsets and 16 unresolved cases. The physical observation columns are blank. The [offline checker](source/stand/check_stand.py) scores later measurements only for a setup the experimenter identifies as comparable. A different aircraft, rotor arrangement, friction surface or cylinder may need new inputs. These are predictions awaiting stand tests.
+
+## Reproduce the simulation
+
+The page and homepage play the same [rendered clip](flight.mp4). The presentation requires no JavaScript libraries. To rebuild the animation in a clean copy, use Node.js, npm, Chromium with WebGL 2 and FFmpeg with libx264. From this directory run the following commands.
 
 ```sh
 cd source
-unzip -oq ../research.zip -d research
 npm ci
+npm install --no-save playwright
+npx playwright install chromium
+npm test
 npm run build
+node render.cjs 0 6.4 9.1 12
+MOVIE=1 W=2000 node render.cjs
 ```
 
-The visual field is packaged as `source/src/bands.mjs`. To re-extract it, use the Python environment described in the research README and run `python src/extract.py /path/to/wolf.pdf` from the source directory using the hash-verified DLR copy. Rerun the bundle command after any data or source change. The 3D illustration is assembled from geometry in `source/art` and `source/src/arm.js`. Blade rotation is slowed, and the outward streaks are visual cues. Neither blade phase nor the streaks are measured trajectories.
-
-### Browser checks
-
-Serve the page locally. Inside `source`, run `npm install --no-save playwright` and `npx playwright install chromium`. Run `node check.cjs http://localhost:8000/` for the interaction tests, or set `CHECK_FULL=1` to include the full comparison. The optional `CHROME_PATH` environment variable selects a locally installed browser.
+The last two commands produce still frames and the 13-second master. Set `CHROME_PATH` to use an installed Chrome executable. The site uses a smaller 1280 × 640 H.264 delivery copy at 48 frames per second. The camera, scene and airflow illustrations are under [preview](source/preview). The [aircraft and cylinder](source/art) are built in Three.js. The [earlier placement study](source/research/README.md) includes the image extraction, static screening and reconstruction comparison. That study used different friction and uncertainty settings. The [previous interface](https://github.com/KamronIlyosov/PHYS-S-12/tree/729ea0f18a3b84885ce5ace4eccf93482bea67ff/before-the-grasp) is archived in Git history.
 
 ## Credits
 
-The velocity map adapts Fig. 20 of [Wolf, Schanz, Schwarz, Heintz, Bosbach, Strübing and Schröder (2024)](https://doi.org/10.1007/s00348-024-03880-3), © the authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Colors were digitized and changed for display. Masks and registration tests are described in the archive. The model and presentation build on Kamron Ilyosov’s previous research question. OpenAI Codex assisted with research, analysis, code, geometry, testing and writing. Three.js, Geist and IBM Plex Mono license files are included in `assets`.
+The velocity data adapt Figure 20b of [C. Christian Wolf, Daniel Schanz, Clemens Schwarz, Alexander Heintz, Johannes Bosbach, Tobias Strübing and Andreas Schröder (2024)](https://doi.org/10.1007/s00348-024-03880-3), © the authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The colors were converted to speed bands and sampled at the proposed locations. The test object, loads and animation are additions. The authors did not measure this object's response.
+
+This computational preview of Kamron Ilyosov’s ongoing question used OpenAI Codex for research, modeling, graphics, software, testing and writing. The interaction draws inspiration from [Airfoil](https://ciechanow.ski/airfoil/) and [Explorable Explanations](https://worrydream.com/ExplorableExplanations/). [Three.js license](assets/three-license.txt).

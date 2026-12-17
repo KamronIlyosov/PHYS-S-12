@@ -4,9 +4,11 @@
   <meta charset="UTF-8">
   <title>Kamron Ilyosov — PS70: Intro to Digital Fabrication</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Explore Kamron Ilyosov’s PS70 build log and a 3D simulator for placing a gripper in a drone’s airflow.">
+  <meta name="description" content="Explore Kamron Ilyosov’s PS70 build log and a preview of his research on drone airflow before pickup.">
   <link rel="icon" type="image/svg+xml" href="./before-the-grasp/assets/mark.svg">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2">
+  <link rel="stylesheet" href="./before-the-grasp/preview.css">
+  <script defer src="./before-the-grasp/player.js"></script>
 </head>
 <body>
 
@@ -16,7 +18,7 @@
       <a href="./index.html" class="nav-brand">PS70<span class="dot">·</span>2025</a>
       <nav class="nav-links">
         <a href="#work">Work</a>
-        <a class="flight-nav" href="./before-the-grasp/">Simulator</a>
+        <a class="flight-nav" href="./before-the-grasp/">Research</a>
         <a href="#about">About</a>
         <a href="./13_finalproject/index.html" class="cta">Final Project</a>
       </nav>
@@ -40,14 +42,29 @@
           <span class="arrow">↓</span>
         </a>
       </div>
-      <a class="flight-feature" href="./before-the-grasp/">
-        <img src="./before-the-grasp/assets/flight.png" width="1200" height="764" alt="A quadrotor and an offset gripper over a map of radial airflow">
-        <span class="flight-copy">
-          <span class="flight-type">Independent research · 3D simulator</span>
+      <article class="flight-feature" aria-label="Ongoing drone research">
+        <div class="flight-screen" data-flight="ready">
+          <video poster="./before-the-grasp/flight.jpg" src="./before-the-grasp/flight.mp4" controls muted playsinline preload="none"
+            aria-label="A simulation of a drone flying around a 15 gram cylinder. At five degrees off center the cylinder stays upright. Directly in front of the drone it tips over in slow motion.">
+            <a href="./before-the-grasp/flight.mp4">Watch the 13-second simulation</a>
+          </video>
+          <button type="button" hidden aria-label="Play simulation, 13 seconds">
+            <span class="flight-button">
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2.9a1 1 0 0 1 1.5-.9l11.9 7.1a1 1 0 0 1 0 1.8L5.5 18a1 1 0 0 1-1.5-.9z"/></svg>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h4v14H4zm8 0h4v14h-4z"/></svg>
+              <span data-label>Play simulation</span>
+            </span>
+            <time datetime="PT13S">0:13</time>
+          </button>
+          <span data-progress aria-hidden="true"></span>
+          <a hidden data-fallback href="./before-the-grasp/flight.mp4">Open the simulation video ↗</a>
+        </div>
+        <a class="flight-copy" href="./before-the-grasp/">
+          <span class="flight-type">Ongoing research · Preview</span>
           <strong>Before the grasp <span aria-hidden="true">↗</span></strong>
-          <span>Can a drone reach a light object without blowing it away? Test 648 gripper positions on a measured airflow map.</span>
-        </span>
-      </a>
+          <span>Can a drone blow over the object it’s trying to pick up? Here’s what I’m testing.</span>
+        </a>
+      </article>
     </div>
     <div class="hero-meta">
       <span>Cambridge, MA</span>

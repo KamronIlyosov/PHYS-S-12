@@ -1,0 +1,213 @@
+/* Portfolio styles supply the navigation, typography, colors and spacing. */
+.flight-screen {
+  display: block;
+  margin: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  aspect-ratio: 2;
+  border: 1px solid var(--border-strong);
+}
+.flight-screen [hidden] { display: none !important; }
+.flight-screen video, .page .flight-screen video {
+  display: block;
+  height: 100%;
+  width: 100%;
+  border-radius: 0;
+  object-fit: cover;
+  border: 0;
+  margin: 0;
+  max-width: none;
+}
+.flight-screen button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  text-align: left;
+  padding: 3.1%;
+  border: 0;
+  background: linear-gradient(0deg,rgba(8,8,14,.6),transparent 30%);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: opacity .22s;
+}
+.flight-screen button:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -5px;
+  border-radius: var(--radius);
+}
+.flight-button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: #150a26;
+  padding: 12px 20px;
+  font-size: 15px;
+  line-height: 1.4;
+  border-radius: 50px;
+}
+.flight-screen button:hover .flight-button { background: #c79bff; }
+.flight-button svg { width: 16px; height: 16px; fill: currentColor; }
+.flight-button svg+svg { display: none; }
+.flight-screen time {
+  font-size: 14px;
+  margin: auto 0 11px 13px;
+  color: #d3d2dc;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.flight-screen:not([data-flight="ready"]) time { display: none; }
+.flight-screen[data-flight="playing"] button {
+  opacity: 0;
+  background: transparent;
+}
+.flight-screen[data-flight="playing"] button:focus-visible { opacity: 1; }
+@media(hover:hover) {
+  .flight-screen[data-flight="playing"] button:hover { opacity: 1; }
+}
+.flight-screen[data-flight="playing"] .flight-button {
+  background: #121217ac;
+  color: white;
+  padding: 10px;
+}
+.flight-screen[data-flight="playing"] .flight-button svg+svg { display: block; }
+.flight-screen[data-flight="playing"] .flight-button svg:first-child,
+.flight-screen[data-flight="playing"] [data-label] { display: none; }
+[data-progress] {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .2s linear;
+  pointer-events: none;
+}
+[data-flight="ended"] [data-progress] { display: none; }
+[data-fallback] {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  background: var(--bg);
+  padding: 8px 12px;
+}
+.flight-preview.page {
+  max-width: min(1040px, calc(max(635px, 195svh - 880px) + 2 * var(--pad)));
+  padding-top: clamp(26px, 4.5vh, 56px);
+  padding-bottom: 24px;
+}
+.flight-preview .page-eyebrow {
+  font-size: 12px;
+  line-height: 1.4;
+  margin-bottom: 11px;
+  color: var(--accent);
+}
+.flight-preview h1 {
+  font-size: clamp(36px, 5.75vh, 54px);
+  margin-bottom: 12px;
+}
+.flight-preview p.page-sub {
+  margin: 0 0 23px;
+  font-size: clamp(17px, 2vh, 19px);
+  line-height: 1.48;
+  color: var(--text-dim);
+  max-width: 790px;
+}
+.flight-preview .result {
+  margin: 19px 0 10px;
+  font-size: clamp(16px, 1.99vh, 18px);
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.flight-preview .followup {
+  margin: 0;
+  line-height: 1.5;
+  color: var(--text-dim);
+}
+.flight-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.flight-links a { color: var(--accent); }
+.flight-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.flight-links small { color: var(--text-dim); font-size: 13px; margin-left: auto; }
+/* The same clip can be played in the portfolio without leaving the home page. */
+.flight-feature .flight-screen { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; }
+.flight-feature .flight-button { padding: 9px 15px; font-size: 13px; gap: 7px; }
+.flight-feature .flight-button svg { width: 13px; height: 13px; }
+.flight-feature .flight-screen button { padding: 4.1%; }
+.flight-feature .flight-screen time { margin-bottom: 8px; font-size: 13px; }
+@media (max-height:800px) and (min-width:701px) {
+  .flight-preview.page { padding-block: 20px 15px; }
+  .flight-preview .page-eyebrow { margin-bottom: 7px; }
+  .flight-preview h1 { font-size: 39px; margin-bottom: 8px; }
+  .flight-preview p.page-sub { margin-bottom: 15px; }
+  .flight-preview .result { margin: 14px 0 7px; }
+  .flight-links { margin-top: 12px; }
+}
+@media (max-width:700px) {
+  .flight-preview.page { padding-top: 30px; }
+  .flight-preview h1 { font-size: clamp(32px,8.6vw,42px); }
+  .flight-preview p.page-sub { font-size: 16px; line-height: 1.53; }
+  .flight-preview .page-eyebrow { font-size: 11px; letter-spacing: .13em; }
+  .flight-preview .flight-screen { margin-inline: -7px; border-radius: var(--radius-sm); }
+  .flight-screen button { padding: 4%; }
+  .flight-button { font-size: 13px; padding: 8px 14px; gap: 6px; }
+  .flight-button svg { width: 13px; height: 13px; }
+  .flight-screen time { margin: auto 0 8px 10px; font-size: 12px; }
+  .flight-links { gap: 10px 19px; font-size: 13px; }
+  .flight-links small { width: 100%; margin: 0; }
+  .nav:has(+ .flight-preview) .nav-inner { gap: 8px; padding-inline: 14px; }
+  .nav:has(+ .flight-preview) .nav-brand { font-size: 11px; letter-spacing: .05em; white-space: nowrap; }
+  .nav:has(+ .flight-preview) .nav-links { gap: 1px; }
+  .nav:has(+ .flight-preview) .nav-links a { padding: 6px 7px; font-size: 12px; }
+}
+@media(max-height:745px) and (min-width:701px) {
+  .flight-preview .result,.flight-preview .followup {font-size: 15.5px;}
+  .flight-preview .page-eyebrow {margin-bottom:6px;}
+  .flight-preview.page {padding-block:16px 9px;}
+  .flight-preview p.page-sub {font-size:16px;margin-bottom:13px;}
+  .flight-preview .result {margin:12px 0 5px;}
+  .flight-links {margin-top:10px;}
+}
+@media(max-height:750px) and (max-width:700px) {
+  .flight-preview.page {padding-block:19px 12px;}
+  .flight-preview h1 {font-size:30px;margin-bottom:9px;}
+  .flight-preview .page-eyebrow {margin-bottom:8px;}
+  .flight-preview p.page-sub,.flight-preview .result,.flight-preview .followup {font-size:15px;line-height:1.42;}
+  .flight-preview p.page-sub {margin-bottom:14px;}
+  .flight-preview .result {margin-top:14px;}
+  .flight-links {margin-top:12px;}
+}
+@media(min-width:701px) and (max-height:800px) {
+  .flight-preview.page {max-width: calc(max(600px, 190svh - 742px) + var(--pad) * 2);}
+}
+@media(max-width:700px) and (max-height:680px){
+  .flight-preview.page {padding-block:17px 6px;}
+  .flight-preview .flight-links {margin-top:10px;gap:6px 15px;}
+}
+@media (max-width:355px) and (max-height:640px) {
+  .flight-preview.page {padding-block:12px 6px;}
+  .flight-preview h1 {font-size:27px;}
+  .flight-preview p.page-sub,.flight-preview .result,.flight-preview .followup {font-size:14px;}
+  .flight-preview .page-eyebrow {font-size:10px;}
+}
+@media (max-width:355px) and (max-height:640px) {
+  .flight-preview p.page-sub,.flight-preview .result,.flight-preview .followup {line-height:1.35;}
+  .flight-preview .flight-links {margin-top:7px;}
+}

@@ -828,18 +828,16 @@ model-viewer {
   border-radius: var(--radius);
   border: 1px solid var(--border-strong);
   color: var(--text-dim);
-  background: #111416;
+  background: var(--surface);
   transition: border-color .25s, transform .25s;
 }
-.flight-feature:hover, .flight-feature:focus-visible {
+.flight-feature:has(.flight-copy:hover), .flight-feature:focus-within {
   color: var(--text);
   border-color: var(--accent);
-  transform: translateY(-3px);
 }
-.flight-feature img { width: 100%; }
-.flight-copy { display: grid; gap: 10px; padding: 14px 26px 26px; font-size: 15px; line-height: 1.48; }
+.flight-copy { display: grid; color: var(--text-dim); gap: 10px; padding: 21px 26px 26px; font-size: 15px; line-height: 1.48; }
 .flight-type {
-  color: #ff976e;
+  color: var(--accent);
   font: 11px/1.5 var(--font-mono);
   letter-spacing: .07em;
   text-transform: uppercase;

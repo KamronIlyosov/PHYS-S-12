@@ -1,1 +1,1 @@
-app.js linguist-generated=true -whitespace
+source/stand/*.csv -text whitespace=cr-at-eol
