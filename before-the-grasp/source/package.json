@@ -1,0 +1,11 @@
+{
+  "name": "before-the-grasp",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --minify --outfile=../app.js --target=es2020 --legal-comments=eof --loader:.csv=text"
+  },
+  "dependencies": {"three": "0.180.0"},
+  "devDependencies": {"esbuild": "0.25.9"}
+}

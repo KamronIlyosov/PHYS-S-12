@@ -1,0 +1,2637 @@
+{
+  "method": "Sensitivity exercise only. When exact neighbors in a 3x3 patch span precisely two adjacent bands and the unknown color is within 2 RGB levels per channel of a convex blend of those colors, retain both bands as an interval. No recursion or extrapolation. This cannot establish the true cause of an off-palette pixel.",
+  "domain": "Interior of lower plot, inclusive x=98..725, y=14..627, radius >=2.67R. Any out-of-domain hit takes precedence over residual unknown interior hits. Counts refer to unique cells in a union of disks or whole poses, as labeled.",
+  "object": "Seven masses at zero clocking error. All error radii <12 mm. Unit drag coefficient, air density 1.20, 4.9 m/s, coefficient of friction 0.30, frontal area 0.00352 m², height of action 44 mm, base radius 20 mm, gravity 9.81 m/s². Unknown includes equality and unresolved intervals.",
+  "nominal": {
+    "0-0": {
+      "pose_count": 648,
+      "partial_strict": 48,
+      "only_edge_like": 48,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 0,
+      "partial_bracketed": 0,
+      "unique_cells": 678,
+      "unknown_cells_strict": 48,
+      "bracketed_edge_cells": 48,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 0,
+      "strict": {
+        "counts": {
+          "pass": 3115,
+          "fail": 841,
+          "unresolved": 580
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 99,
+            "fail": 416,
+            "unresolved": 133
+          },
+          "10": {
+            "pass": 280,
+            "fail": 231,
+            "unresolved": 137
+          },
+          "15": {
+            "pass": 465,
+            "fail": 107,
+            "unresolved": 76
+          },
+          "20": {
+            "pass": 496,
+            "fail": 85,
+            "unresolved": 67
+          },
+          "30": {
+            "pass": 579,
+            "fail": 2,
+            "unresolved": 67
+          },
+          "40": {
+            "pass": 598,
+            "fail": 0,
+            "unresolved": 50
+          },
+          "60": {
+            "pass": 598,
+            "fail": 0,
+            "unresolved": 50
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            240
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 352,
+            "60": 352
+          },
+          "30": {
+            "5": 407,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 385,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 3314,
+          "fail": 914,
+          "unresolved": 308
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 99,
+            "fail": 451,
+            "unresolved": 98
+          },
+          "10": {
+            "pass": 289,
+            "fail": 252,
+            "unresolved": 107
+          },
+          "15": {
+            "pass": 489,
+            "fail": 119,
+            "unresolved": 40
+          },
+          "20": {
+            "pass": 523,
+            "fail": 90,
+            "unresolved": 35
+          },
+          "30": {
+            "pass": 622,
+            "fail": 2,
+            "unresolved": 24
+          },
+          "40": {
+            "pass": 646,
+            "fail": 0,
+            "unresolved": 2
+          },
+          "60": {
+            "pass": 646,
+            "fail": 0,
+            "unresolved": 2
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            240
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 352,
+            "60": 352
+          },
+          "30": {
+            "5": 407,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 385,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "5-0": {
+      "pose_count": 648,
+      "partial_strict": 313,
+      "only_edge_like": 309,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 4,
+      "partial_bracketed": 4,
+      "unique_cells": 31794,
+      "unknown_cells_strict": 2443,
+      "bracketed_edge_cells": 2434,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 9,
+      "strict": {
+        "counts": {
+          "pass": 1858,
+          "fail": 993,
+          "unresolved": 1685
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 82,
+            "fail": 468,
+            "unresolved": 98
+          },
+          "10": {
+            "pass": 195,
+            "fail": 279,
+            "unresolved": 174
+          },
+          "15": {
+            "pass": 287,
+            "fail": 128,
+            "unresolved": 233
+          },
+          "20": {
+            "pass": 300,
+            "fail": 115,
+            "unresolved": 233
+          },
+          "30": {
+            "pass": 324,
+            "fail": 3,
+            "unresolved": 321
+          },
+          "40": {
+            "pass": 335,
+            "fail": 0,
+            "unresolved": 313
+          },
+          "60": {
+            "pass": 335,
+            "fail": 0,
+            "unresolved": 313
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            240
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 363,
+            "60": 363
+          },
+          "30": {
+            "5": 407,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 385,
+            "15": 341,
+            "20": 341,
+            "30": 341,
+            "40": 341,
+            "60": 341
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 3226,
+          "fail": 993,
+          "unresolved": 317
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 82,
+            "fail": 468,
+            "unresolved": 98
+          },
+          "10": {
+            "pass": 269,
+            "fail": 279,
+            "unresolved": 100
+          },
+          "15": {
+            "pass": 468,
+            "fail": 128,
+            "unresolved": 52
+          },
+          "20": {
+            "pass": 515,
+            "fail": 115,
+            "unresolved": 18
+          },
+          "30": {
+            "pass": 608,
+            "fail": 3,
+            "unresolved": 37
+          },
+          "40": {
+            "pass": 642,
+            "fail": 0,
+            "unresolved": 6
+          },
+          "60": {
+            "pass": 642,
+            "fail": 0,
+            "unresolved": 6
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            240
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 363,
+            "60": 363
+          },
+          "30": {
+            "5": 407,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 385,
+            "15": 341,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "10-0": {
+      "pose_count": 648,
+      "partial_strict": 457,
+      "only_edge_like": 436,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 21,
+      "partial_bracketed": 21,
+      "unique_cells": 72194,
+      "unknown_cells_strict": 5601,
+      "bracketed_edge_cells": 5563,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 38,
+      "strict": {
+        "counts": {
+          "pass": 1102,
+          "fail": 1049,
+          "unresolved": 2385
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 69,
+            "fail": 483,
+            "unresolved": 96
+          },
+          "10": {
+            "pass": 117,
+            "fail": 304,
+            "unresolved": 227
+          },
+          "15": {
+            "pass": 170,
+            "fail": 136,
+            "unresolved": 342
+          },
+          "20": {
+            "pass": 178,
+            "fail": 122,
+            "unresolved": 348
+          },
+          "30": {
+            "pass": 186,
+            "fail": 4,
+            "unresolved": 458
+          },
+          "40": {
+            "pass": 191,
+            "fail": 0,
+            "unresolved": 457
+          },
+          "60": {
+            "pass": 191,
+            "fail": 0,
+            "unresolved": 457
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            295
+          ],
+          "10": [
+            330,
+            295
+          ],
+          "15": [
+            330,
+            295
+          ],
+          "20": [
+            330,
+            295
+          ],
+          "30": [
+            330,
+            295
+          ],
+          "40": [
+            330,
+            295
+          ],
+          "60": [
+            330,
+            295
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 374,
+            "60": 374
+          },
+          "30": {
+            "5": null,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 3090,
+          "fail": 1049,
+          "unresolved": 397
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 69,
+            "fail": 483,
+            "unresolved": 96
+          },
+          "10": {
+            "pass": 245,
+            "fail": 304,
+            "unresolved": 99
+          },
+          "15": {
+            "pass": 443,
+            "fail": 136,
+            "unresolved": 69
+          },
+          "20": {
+            "pass": 501,
+            "fail": 122,
+            "unresolved": 25
+          },
+          "30": {
+            "pass": 586,
+            "fail": 4,
+            "unresolved": 58
+          },
+          "40": {
+            "pass": 623,
+            "fail": 0,
+            "unresolved": 25
+          },
+          "60": {
+            "pass": 623,
+            "fail": 0,
+            "unresolved": 25
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            295
+          ],
+          "10": [
+            330,
+            295
+          ],
+          "15": [
+            330,
+            295
+          ],
+          "20": [
+            330,
+            295
+          ],
+          "30": [
+            330,
+            295
+          ],
+          "40": [
+            330,
+            295
+          ],
+          "60": [
+            330,
+            295
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 374,
+            "60": 374
+          },
+          "30": {
+            "5": null,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 396,
+            "15": 341,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "0-20": {
+      "pose_count": 648,
+      "partial_strict": 581,
+      "only_edge_like": 513,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 68,
+      "partial_bracketed": 68,
+      "unique_cells": 132678,
+      "unknown_cells_strict": 10546,
+      "bracketed_edge_cells": 10484,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 62,
+      "strict": {
+        "counts": {
+          "pass": 426,
+          "fail": 1183,
+          "unresolved": 2927
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 47,
+            "fail": 528,
+            "unresolved": 73
+          },
+          "10": {
+            "pass": 53,
+            "fail": 344,
+            "unresolved": 251
+          },
+          "15": {
+            "pass": 62,
+            "fail": 167,
+            "unresolved": 419
+          },
+          "20": {
+            "pass": 63,
+            "fail": 136,
+            "unresolved": 449
+          },
+          "30": {
+            "pass": 67,
+            "fail": 8,
+            "unresolved": 573
+          },
+          "40": {
+            "pass": 67,
+            "fail": 0,
+            "unresolved": 581
+          },
+          "60": {
+            "pass": 67,
+            "fail": 0,
+            "unresolved": 581
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            341,
+            295
+          ],
+          "10": [
+            341,
+            295
+          ],
+          "15": [
+            341,
+            295
+          ],
+          "20": [
+            330,
+            205
+          ],
+          "30": [
+            330,
+            205
+          ],
+          "40": [
+            330,
+            205
+          ],
+          "60": [
+            330,
+            205
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "30": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "45": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 2740,
+          "fail": 1183,
+          "unresolved": 613
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 47,
+            "fail": 528,
+            "unresolved": 73
+          },
+          "10": {
+            "pass": 194,
+            "fail": 344,
+            "unresolved": 110
+          },
+          "15": {
+            "pass": 372,
+            "fail": 167,
+            "unresolved": 109
+          },
+          "20": {
+            "pass": 446,
+            "fail": 136,
+            "unresolved": 66
+          },
+          "30": {
+            "pass": 533,
+            "fail": 8,
+            "unresolved": 107
+          },
+          "40": {
+            "pass": 574,
+            "fail": 0,
+            "unresolved": 74
+          },
+          "60": {
+            "pass": 574,
+            "fail": 0,
+            "unresolved": 74
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            341,
+            295
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 385,
+            "60": 385
+          },
+          "30": {
+            "5": null,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 407,
+            "15": 352,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "5-20": {
+      "pose_count": 648,
+      "partial_strict": 607,
+      "only_edge_like": 507,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 100,
+      "partial_bracketed": 100,
+      "unique_cells": 144544,
+      "unknown_cells_strict": 11508,
+      "bracketed_edge_cells": 11442,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 66,
+      "strict": {
+        "counts": {
+          "pass": 277,
+          "fail": 1247,
+          "unresolved": 3012
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 35,
+            "fail": 542,
+            "unresolved": 71
+          },
+          "10": {
+            "pass": 37,
+            "fail": 363,
+            "unresolved": 248
+          },
+          "15": {
+            "pass": 41,
+            "fail": 184,
+            "unresolved": 423
+          },
+          "20": {
+            "pass": 41,
+            "fail": 148,
+            "unresolved": 459
+          },
+          "30": {
+            "pass": 41,
+            "fail": 10,
+            "unresolved": 597
+          },
+          "40": {
+            "pass": 41,
+            "fail": 0,
+            "unresolved": 607
+          },
+          "60": {
+            "pass": 41,
+            "fail": 0,
+            "unresolved": 607
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            352,
+            295
+          ],
+          "10": [
+            352,
+            295
+          ],
+          "15": [
+            352,
+            295
+          ],
+          "20": [
+            352,
+            295
+          ],
+          "30": [
+            352,
+            295
+          ],
+          "40": [
+            352,
+            295
+          ],
+          "60": [
+            352,
+            295
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "30": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "45": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 2520,
+          "fail": 1247,
+          "unresolved": 769
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 35,
+            "fail": 542,
+            "unresolved": 71
+          },
+          "10": {
+            "pass": 163,
+            "fail": 363,
+            "unresolved": 122
+          },
+          "15": {
+            "pass": 335,
+            "fail": 184,
+            "unresolved": 129
+          },
+          "20": {
+            "pass": 406,
+            "fail": 148,
+            "unresolved": 94
+          },
+          "30": {
+            "pass": 499,
+            "fail": 10,
+            "unresolved": 139
+          },
+          "40": {
+            "pass": 541,
+            "fail": 0,
+            "unresolved": 107
+          },
+          "60": {
+            "pass": 541,
+            "fail": 0,
+            "unresolved": 107
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            352,
+            295
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 385,
+            "60": 385
+          },
+          "30": {
+            "5": null,
+            "10": 341,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 407,
+            "15": 363,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "10-20": {
+      "pose_count": 648,
+      "partial_strict": 618,
+      "only_edge_like": 494,
+      "touches_map_limit": 3,
+      "other_unknown_interior_only": 121,
+      "partial_bracketed": 124,
+      "unique_cells": 155942,
+      "unknown_cells_strict": 12516,
+      "bracketed_edge_cells": 12356,
+      "map_limit_cells": 93,
+      "other_unknown_cells": 67,
+      "strict": {
+        "counts": {
+          "pass": 205,
+          "fail": 1312,
+          "unresolved": 3019
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 27,
+            "fail": 555,
+            "unresolved": 66
+          },
+          "10": {
+            "pass": 28,
+            "fail": 385,
+            "unresolved": 235
+          },
+          "15": {
+            "pass": 30,
+            "fail": 196,
+            "unresolved": 422
+          },
+          "20": {
+            "pass": 30,
+            "fail": 161,
+            "unresolved": 457
+          },
+          "30": {
+            "pass": 30,
+            "fail": 15,
+            "unresolved": 603
+          },
+          "40": {
+            "pass": 30,
+            "fail": 0,
+            "unresolved": 618
+          },
+          "60": {
+            "pass": 30,
+            "fail": 0,
+            "unresolved": 618
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            363,
+            295
+          ],
+          "10": [
+            363,
+            295
+          ],
+          "15": [
+            363,
+            295
+          ],
+          "20": [
+            363,
+            295
+          ],
+          "30": [
+            363,
+            295
+          ],
+          "40": [
+            363,
+            295
+          ],
+          "60": [
+            363,
+            295
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "30": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "45": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 2362,
+          "fail": 1312,
+          "unresolved": 862
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 27,
+            "fail": 555,
+            "unresolved": 66
+          },
+          "10": {
+            "pass": 131,
+            "fail": 385,
+            "unresolved": 132
+          },
+          "15": {
+            "pass": 308,
+            "fail": 196,
+            "unresolved": 144
+          },
+          "20": {
+            "pass": 389,
+            "fail": 161,
+            "unresolved": 98
+          },
+          "30": {
+            "pass": 475,
+            "fail": 15,
+            "unresolved": 158
+          },
+          "40": {
+            "pass": 516,
+            "fail": 0,
+            "unresolved": 132
+          },
+          "60": {
+            "pass": 516,
+            "fail": 0,
+            "unresolved": 132
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            363,
+            295
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 385,
+            "60": 385
+          },
+          "30": {
+            "5": null,
+            "10": 352,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 418,
+            "15": 363,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    }
+  },
+  "cases": {
+    "0-0": {
+      "pose_count": 648,
+      "partial_strict": 175,
+      "only_edge_like": 174,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 1,
+      "partial_bracketed": 1,
+      "unique_cells": 3390,
+      "unknown_cells_strict": 263,
+      "bracketed_edge_cells": 262,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 1,
+      "strict": {
+        "counts": {
+          "pass": 2525,
+          "fail": 953,
+          "unresolved": 1058
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 92,
+            "fail": 460,
+            "unresolved": 96
+          },
+          "10": {
+            "pass": 239,
+            "fail": 264,
+            "unresolved": 145
+          },
+          "15": {
+            "pass": 384,
+            "fail": 126,
+            "unresolved": 138
+          },
+          "20": {
+            "pass": 410,
+            "fail": 101,
+            "unresolved": 137
+          },
+          "30": {
+            "pass": 456,
+            "fail": 2,
+            "unresolved": 190
+          },
+          "40": {
+            "pass": 472,
+            "fail": 0,
+            "unresolved": 176
+          },
+          "60": {
+            "pass": 472,
+            "fail": 0,
+            "unresolved": 176
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            240
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 363,
+            "60": 363
+          },
+          "30": {
+            "5": 407,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 385,
+            "15": 341,
+            "20": 341,
+            "30": 341,
+            "40": 341,
+            "60": 341
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 3267,
+          "fail": 953,
+          "unresolved": 316
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 92,
+            "fail": 460,
+            "unresolved": 96
+          },
+          "10": {
+            "pass": 276,
+            "fail": 264,
+            "unresolved": 108
+          },
+          "15": {
+            "pass": 480,
+            "fail": 126,
+            "unresolved": 42
+          },
+          "20": {
+            "pass": 519,
+            "fail": 101,
+            "unresolved": 28
+          },
+          "30": {
+            "pass": 612,
+            "fail": 2,
+            "unresolved": 34
+          },
+          "40": {
+            "pass": 644,
+            "fail": 0,
+            "unresolved": 4
+          },
+          "60": {
+            "pass": 644,
+            "fail": 0,
+            "unresolved": 4
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            240
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 363,
+            "60": 363
+          },
+          "30": {
+            "5": 407,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 385,
+            "15": 341,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "5-0": {
+      "pose_count": 648,
+      "partial_strict": 397,
+      "only_edge_like": 383,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 14,
+      "partial_bracketed": 14,
+      "unique_cells": 52598,
+      "unknown_cells_strict": 4077,
+      "bracketed_edge_cells": 4056,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 21,
+      "strict": {
+        "counts": {
+          "pass": 1421,
+          "fail": 1028,
+          "unresolved": 2087
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 74,
+            "fail": 476,
+            "unresolved": 98
+          },
+          "10": {
+            "pass": 151,
+            "fail": 297,
+            "unresolved": 200
+          },
+          "15": {
+            "pass": 221,
+            "fail": 133,
+            "unresolved": 294
+          },
+          "20": {
+            "pass": 230,
+            "fail": 118,
+            "unresolved": 300
+          },
+          "30": {
+            "pass": 243,
+            "fail": 4,
+            "unresolved": 401
+          },
+          "40": {
+            "pass": 251,
+            "fail": 0,
+            "unresolved": 397
+          },
+          "60": {
+            "pass": 251,
+            "fail": 0,
+            "unresolved": 397
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            240
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 363,
+            "60": 363
+          },
+          "30": {
+            "5": 418,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 385,
+            "15": 341,
+            "20": 341,
+            "30": 341,
+            "40": 341,
+            "60": 341
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 3152,
+          "fail": 1028,
+          "unresolved": 356
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 74,
+            "fail": 476,
+            "unresolved": 98
+          },
+          "10": {
+            "pass": 259,
+            "fail": 297,
+            "unresolved": 92
+          },
+          "15": {
+            "pass": 453,
+            "fail": 133,
+            "unresolved": 62
+          },
+          "20": {
+            "pass": 508,
+            "fail": 118,
+            "unresolved": 22
+          },
+          "30": {
+            "pass": 596,
+            "fail": 4,
+            "unresolved": 48
+          },
+          "40": {
+            "pass": 631,
+            "fail": 0,
+            "unresolved": 17
+          },
+          "60": {
+            "pass": 631,
+            "fail": 0,
+            "unresolved": 17
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            240
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 363,
+            "60": 363
+          },
+          "30": {
+            "5": 418,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 385,
+            "15": 341,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "10-0": {
+      "pose_count": 648,
+      "partial_strict": 507,
+      "only_edge_like": 476,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 31,
+      "partial_bracketed": 31,
+      "unique_cells": 94434,
+      "unknown_cells_strict": 7431,
+      "bracketed_edge_cells": 7379,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 52,
+      "strict": {
+        "counts": {
+          "pass": 824,
+          "fail": 1088,
+          "unresolved": 2624
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 62,
+            "fail": 497,
+            "unresolved": 89
+          },
+          "10": {
+            "pass": 89,
+            "fail": 315,
+            "unresolved": 244
+          },
+          "15": {
+            "pass": 125,
+            "fail": 144,
+            "unresolved": 379
+          },
+          "20": {
+            "pass": 129,
+            "fail": 126,
+            "unresolved": 393
+          },
+          "30": {
+            "pass": 137,
+            "fail": 6,
+            "unresolved": 505
+          },
+          "40": {
+            "pass": 141,
+            "fail": 0,
+            "unresolved": 507
+          },
+          "60": {
+            "pass": 141,
+            "fail": 0,
+            "unresolved": 507
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            295
+          ],
+          "10": [
+            330,
+            295
+          ],
+          "15": [
+            330,
+            295
+          ],
+          "20": [
+            330,
+            295
+          ],
+          "30": [
+            330,
+            295
+          ],
+          "40": [
+            330,
+            295
+          ],
+          "60": [
+            330,
+            295
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 374,
+            "60": 374
+          },
+          "30": {
+            "5": null,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 3015,
+          "fail": 1088,
+          "unresolved": 433
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 62,
+            "fail": 497,
+            "unresolved": 89
+          },
+          "10": {
+            "pass": 237,
+            "fail": 315,
+            "unresolved": 96
+          },
+          "15": {
+            "pass": 423,
+            "fail": 144,
+            "unresolved": 81
+          },
+          "20": {
+            "pass": 490,
+            "fail": 126,
+            "unresolved": 32
+          },
+          "30": {
+            "pass": 575,
+            "fail": 6,
+            "unresolved": 67
+          },
+          "40": {
+            "pass": 614,
+            "fail": 0,
+            "unresolved": 34
+          },
+          "60": {
+            "pass": 614,
+            "fail": 0,
+            "unresolved": 34
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            330,
+            295
+          ],
+          "10": [
+            330,
+            295
+          ],
+          "15": [
+            330,
+            295
+          ],
+          "20": [
+            330,
+            295
+          ],
+          "30": [
+            330,
+            295
+          ],
+          "40": [
+            330,
+            295
+          ],
+          "60": [
+            330,
+            295
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 374,
+            "60": 374
+          },
+          "30": {
+            "5": null,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 396,
+            "15": 352,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "0-20": {
+      "pose_count": 648,
+      "partial_strict": 597,
+      "only_edge_like": 516,
+      "touches_map_limit": 0,
+      "other_unknown_interior_only": 81,
+      "partial_bracketed": 81,
+      "unique_cells": 139074,
+      "unknown_cells_strict": 11047,
+      "bracketed_edge_cells": 10983,
+      "map_limit_cells": 0,
+      "other_unknown_cells": 64,
+      "strict": {
+        "counts": {
+          "pass": 334,
+          "fail": 1220,
+          "unresolved": 2982
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 39,
+            "fail": 538,
+            "unresolved": 71
+          },
+          "10": {
+            "pass": 43,
+            "fail": 355,
+            "unresolved": 250
+          },
+          "15": {
+            "pass": 49,
+            "fail": 174,
+            "unresolved": 425
+          },
+          "20": {
+            "pass": 50,
+            "fail": 143,
+            "unresolved": 455
+          },
+          "30": {
+            "pass": 51,
+            "fail": 10,
+            "unresolved": 587
+          },
+          "40": {
+            "pass": 51,
+            "fail": 0,
+            "unresolved": 597
+          },
+          "60": {
+            "pass": 51,
+            "fail": 0,
+            "unresolved": 597
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            341,
+            295
+          ],
+          "10": [
+            341,
+            295
+          ],
+          "15": [
+            341,
+            295
+          ],
+          "20": [
+            330,
+            205
+          ],
+          "30": [
+            330,
+            205
+          ],
+          "40": [
+            330,
+            205
+          ],
+          "60": [
+            330,
+            205
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "30": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "45": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 2632,
+          "fail": 1220,
+          "unresolved": 684
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 39,
+            "fail": 538,
+            "unresolved": 71
+          },
+          "10": {
+            "pass": 175,
+            "fail": 355,
+            "unresolved": 118
+          },
+          "15": {
+            "pass": 350,
+            "fail": 174,
+            "unresolved": 124
+          },
+          "20": {
+            "pass": 426,
+            "fail": 143,
+            "unresolved": 79
+          },
+          "30": {
+            "pass": 520,
+            "fail": 10,
+            "unresolved": 118
+          },
+          "40": {
+            "pass": 561,
+            "fail": 0,
+            "unresolved": 87
+          },
+          "60": {
+            "pass": 561,
+            "fail": 0,
+            "unresolved": 87
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            341,
+            295
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 385,
+            "60": 385
+          },
+          "30": {
+            "5": null,
+            "10": 330,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 407,
+            "15": 352,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "5-20": {
+      "pose_count": 648,
+      "partial_strict": 613,
+      "only_edge_like": 497,
+      "touches_map_limit": 1,
+      "other_unknown_interior_only": 115,
+      "partial_bracketed": 116,
+      "unique_cells": 150628,
+      "unknown_cells_strict": 12032,
+      "bracketed_edge_cells": 11949,
+      "map_limit_cells": 16,
+      "other_unknown_cells": 67,
+      "strict": {
+        "counts": {
+          "pass": 237,
+          "fail": 1292,
+          "unresolved": 3007
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 30,
+            "fail": 551,
+            "unresolved": 67
+          },
+          "10": {
+            "pass": 32,
+            "fail": 377,
+            "unresolved": 239
+          },
+          "15": {
+            "pass": 35,
+            "fail": 195,
+            "unresolved": 418
+          },
+          "20": {
+            "pass": 35,
+            "fail": 155,
+            "unresolved": 458
+          },
+          "30": {
+            "pass": 35,
+            "fail": 14,
+            "unresolved": 599
+          },
+          "40": {
+            "pass": 35,
+            "fail": 0,
+            "unresolved": 613
+          },
+          "60": {
+            "pass": 35,
+            "fail": 0,
+            "unresolved": 613
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            363,
+            295
+          ],
+          "10": [
+            363,
+            295
+          ],
+          "15": [
+            363,
+            295
+          ],
+          "20": [
+            363,
+            295
+          ],
+          "30": [
+            363,
+            295
+          ],
+          "40": [
+            363,
+            295
+          ],
+          "60": [
+            363,
+            295
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "30": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "45": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 2422,
+          "fail": 1292,
+          "unresolved": 822
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 30,
+            "fail": 551,
+            "unresolved": 67
+          },
+          "10": {
+            "pass": 143,
+            "fail": 377,
+            "unresolved": 128
+          },
+          "15": {
+            "pass": 317,
+            "fail": 195,
+            "unresolved": 136
+          },
+          "20": {
+            "pass": 399,
+            "fail": 155,
+            "unresolved": 94
+          },
+          "30": {
+            "pass": 483,
+            "fail": 14,
+            "unresolved": 151
+          },
+          "40": {
+            "pass": 525,
+            "fail": 0,
+            "unresolved": 123
+          },
+          "60": {
+            "pass": 525,
+            "fail": 0,
+            "unresolved": 123
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            363,
+            295
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 385,
+            "60": 385
+          },
+          "30": {
+            "5": null,
+            "10": 341,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 407,
+            "15": 363,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    },
+    "10-20": {
+      "pose_count": 648,
+      "partial_strict": 627,
+      "only_edge_like": 485,
+      "touches_map_limit": 5,
+      "other_unknown_interior_only": 137,
+      "partial_bracketed": 142,
+      "unique_cells": 161890,
+      "unknown_cells_strict": 13134,
+      "bracketed_edge_cells": 12823,
+      "map_limit_cells": 239,
+      "other_unknown_cells": 72,
+      "strict": {
+        "counts": {
+          "pass": 147,
+          "fail": 1348,
+          "unresolved": 3041
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 21,
+            "fail": 561,
+            "unresolved": 66
+          },
+          "10": {
+            "pass": 21,
+            "fail": 398,
+            "unresolved": 229
+          },
+          "15": {
+            "pass": 21,
+            "fail": 203,
+            "unresolved": 424
+          },
+          "20": {
+            "pass": 21,
+            "fail": 170,
+            "unresolved": 457
+          },
+          "30": {
+            "pass": 21,
+            "fail": 16,
+            "unresolved": 611
+          },
+          "40": {
+            "pass": 21,
+            "fail": 0,
+            "unresolved": 627
+          },
+          "60": {
+            "pass": 21,
+            "fail": 0,
+            "unresolved": 627
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            374,
+            295
+          ],
+          "10": [
+            374,
+            295
+          ],
+          "15": [
+            374,
+            295
+          ],
+          "20": [
+            374,
+            295
+          ],
+          "30": [
+            374,
+            295
+          ],
+          "40": [
+            374,
+            295
+          ],
+          "60": [
+            374,
+            295
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "30": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          },
+          "45": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": null,
+            "60": null
+          }
+        }
+      },
+      "bracketed": {
+        "counts": {
+          "pass": 2248,
+          "fail": 1348,
+          "unresolved": 940
+        },
+        "by_mass_g": {
+          "5": {
+            "pass": 21,
+            "fail": 561,
+            "unresolved": 66
+          },
+          "10": {
+            "pass": 116,
+            "fail": 398,
+            "unresolved": 134
+          },
+          "15": {
+            "pass": 291,
+            "fail": 203,
+            "unresolved": 154
+          },
+          "20": {
+            "pass": 373,
+            "fail": 170,
+            "unresolved": 105
+          },
+          "30": {
+            "pass": 457,
+            "fail": 16,
+            "unresolved": 175
+          },
+          "40": {
+            "pass": 495,
+            "fail": 0,
+            "unresolved": 153
+          },
+          "60": {
+            "pass": 495,
+            "fail": 0,
+            "unresolved": 153
+          }
+        },
+        "preferred_pose_mm_deg": {
+          "5": [
+            374,
+            295
+          ],
+          "10": [
+            330,
+            240
+          ],
+          "15": [
+            330,
+            240
+          ],
+          "20": [
+            330,
+            240
+          ],
+          "30": [
+            330,
+            240
+          ],
+          "40": [
+            330,
+            240
+          ],
+          "60": [
+            330,
+            240
+          ]
+        },
+        "fixed_angle_reach_mm": {
+          "0": {
+            "5": null,
+            "10": null,
+            "15": null,
+            "20": null,
+            "30": null,
+            "40": 396,
+            "60": 396
+          },
+          "30": {
+            "5": null,
+            "10": 363,
+            "15": 330,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          },
+          "45": {
+            "5": null,
+            "10": 418,
+            "15": 363,
+            "20": 330,
+            "30": 330,
+            "40": 330,
+            "60": 330
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "attribution": "C. Wolf, D. Schanz, C. Schwarz, A. Heintz, J. Bosbach, T. Strübing and A. Schröder (2024), Experiments in Fluids 65, 152, Fig. 20. Digitized and masked for this analysis.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "doi": "https://doi.org/10.1007/s00348-024-03880-3",
+  "source_pdf": "https://elib.dlr.de/223206/1/ELIB-Eintrag-2024-WolfCh-223206-PaperPublished.pdf",
+  "sha256": "87935f8025a96545b20d57bffea664f81ec0710cad86148228262382717a1904",
+  "page": 13,
+  "nominal_center_px": [
+    413,
+    328.5
+  ],
+  "upper_center_px": [
+    413,
+    469.5
+  ],
+  "x_ticks_px": [
+    117.0,
+    265.0,
+    413.0,
+    561.0,
+    709.0
+  ],
+  "y_ticks_px": [
+    32.5,
+    180.5,
+    328.5,
+    476.5,
+    624.5
+  ],
+  "legend_rgb": [
+    [
+      68,
+      1,
+      84
+    ],
+    [
+      71,
+      37,
+      116
+    ],
+    [
+      65,
+      68,
+      134
+    ],
+    [
+      52,
+      96,
+      141
+    ],
+    [
+      42,
+      120,
+      142
+    ],
+    [
+      33,
+      144,
+      140
+    ],
+    [
+      35,
+      168,
+      132
+    ],
+    [
+      67,
+      190,
+      112
+    ],
+    [
+      122,
+      210,
+      81
+    ],
+    [
+      188,
+      222,
+      40
+    ],
+    [
+      253,
+      231,
+      37
+    ]
+  ],
+  "legend_runs_row_48": [
+    [
+      306,
+      320
+    ],
+    [
+      322,
+      352
+    ],
+    [
+      354,
+      385
+    ],
+    [
+      387,
+      417
+    ],
+    [
+      419,
+      450
+    ],
+    [
+      453,
+      483
+    ],
+    [
+      485,
+      515
+    ],
+    [
+      518,
+      548
+    ],
+    [
+      550,
+      581
+    ],
+    [
+      583,
+      613
+    ],
+    [
+      615,
+      630
+    ]
+  ],
+  "units": "Pixel centers have integer coordinates from top left. Forward is +x. Bearings increase toward +y, up in the plot. Scale is 74 pixels per 110 mm. This does not create physical resolution beyond the published approximately 5 mm grid.",
+  "source_checks": "Section 2.1 gives 0.22 m rotor diameter. Table 1 lists 915 g and 4.9 m/s reference hover speed. The Fig. 20b plane at a quarter of h is 44 mm above the surface, h/R = 1.6. Fig. 20a samples 88 mm, h/R = 3.2. No interpolation between planes.",
+  "bands": "Exact legend colors only. For nonnegative outward flow, band 0 spans 0 to 0.5. Bands i=1..9 span (i+4)/10 to (i+5)/10. Band 10 starts at 1.4 with no finite upper bound. All bounds are conservative. The values are normalized time-mean radial velocity, not gusts.",
+  "coverage": "Mask the central region inside 2.67R to avoid the vehicle overlay and exclude non-plot regions. Nonmatching colors including contour edges are unknown. Only the annulus swept by the specified poses and errors is intended for analysis.",
+  "cases": "Keys are error radius in mm, a hyphen, and footprint radius in mm. Their sum gives the radius of the closed disk. Include every touched unit pixel square. At a shared edge count both pixels, even for a disk of radius zero. Point samples used in sparse fitting alone use nearest with ties to even.",
+  "case_tuple": "Both first entries give the largest known band over touched cells, or -1 if none. Bin endpoints provide lower and upper speed limits only if coverage is complete. A true third entry marks missing data and precludes a finite upper bound. The known lower bound can still disprove a pass.",
+  "registration_px": [
+    [
+      0,
+      0
+    ],
+    [
+      -2,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      0,
+      -2
+    ],
+    [
+      0,
+      2
+    ]
+  ],
+  "witness": "Pixel x, pixel y, horizontal shift, vertical shift for the first known worst pixel. Nominal origin wins ties, followed by left, right, up and down, then row order. The nominal table uses only the nominal origin.",
+  "npz": "poses and case arrays follow the JSON order. band and upper are masked lower and upper rasters. center is the nominal nearest pixel. Suffixes _shift_max and _shift_missing give per-registration results and _count is the disk cell count per registration.",
+  "audit": "Four prior readings and eight positions from the experiment sheet were checked by recomputing positions from extreme ticks and matching the center RGB against a second legend row. All 12 agree. This is a technical cross-check, not independent human review. The 396 mm, 15 degree location includes one unmatched registration in the zero-radius stress test.",
+  "summary": {
+    "0-0": {
+      "incomplete": 175,
+      "incomplete_nominal": 48,
+      "all_unknown": 0,
+      "higher_known_max_with_shifts": 72
+    },
+    "5-0": {
+      "incomplete": 397,
+      "incomplete_nominal": 313,
+      "all_unknown": 0,
+      "higher_known_max_with_shifts": 80
+    },
+    "10-0": {
+      "incomplete": 507,
+      "incomplete_nominal": 457,
+      "all_unknown": 0,
+      "higher_known_max_with_shifts": 86
+    },
+    "0-20": {
+      "incomplete": 597,
+      "incomplete_nominal": 581,
+      "all_unknown": 0,
+      "higher_known_max_with_shifts": 75
+    },
+    "5-20": {
+      "incomplete": 613,
+      "incomplete_nominal": 607,
+      "all_unknown": 0,
+      "higher_known_max_with_shifts": 92
+    },
+    "10-20": {
+      "incomplete": 627,
+      "incomplete_nominal": 618,
+      "all_unknown": 0,
+      "higher_known_max_with_shifts": 70
+    }
+  }
+}
