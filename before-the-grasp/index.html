@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Drone airflow research — Kamron Ilyosov</title>
+  <title>Before the grasp · Drone airflow research — Kamron Ilyosov</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A short preview of my ongoing research on how air from a drone can tip an object before pickup.">
+  <meta name="description" content="Watch a 15 g cylinder tip in simulation, then explore how I checked 648 gripper positions against a published map of drone airflow.">
   <meta property="og:title" content="What am I actually testing? — Kamron Ilyosov">
   <meta property="og:description" content="Watch a drone circle a 15 g cylinder without getting any closer. Can its airflow knock it over?">
   <meta property="og:image" content="https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/flight.jpg">
   <link rel="stylesheet" href="../style.css?v=2">
   <link rel="stylesheet" href="./preview.css">
+  <link rel="stylesheet" href="./findings.css">
   <link rel="icon" type="image/svg+xml" href="./assets/mark.svg">
   <script defer src="./player.js"></script>
 </head>
@@ -25,10 +26,10 @@
     </div>
   </header>
 
-  <main class="page flight-preview">
-    <p class="page-eyebrow">Ongoing research · A quick preview</p>
+  <main class="page flight-preview" id="preview">
+    <p class="page-eyebrow">Ongoing research · Before the grasp</p>
     <h1>What am I actually testing?</h1>
-    <p class="page-sub">Can a drone blow over the object it’s trying to pick up? I used published airflow data to calculate when a 15 g cylinder would tip on a high-grip pad.</p>
+    <p class="page-sub">Can a drone blow over the object it’s trying to pick up? Here’s a preview of my research into where to put the gripper so the object stays still.</p>
 
     <div class="flight-screen" data-flight="ready">
       <video poster="./flight.jpg" src="./flight.mp4" controls muted playsinline preload="none"
@@ -47,13 +48,241 @@
       <a hidden data-fallback href="./flight.mp4">Open the simulation video ↗</a>
     </div>
 
-    <p class="result"><strong>The drone stays 38.5 cm away.</strong> In the model, the cylinder stays upright 5° off center. Just 3.4 cm along the arc, stronger airflow directly ahead tips it over.</p>
-    <p class="followup">Next, I’ll check these predictions at over 100 positions on my test stand.</p>
-    <div class="flight-links">
-      <a href="https://doi.org/10.1007/s00348-024-03880-3">Airflow data ↗</a>
-      <a href="https://github.com/KamronIlyosov/PHYS-S-12/tree/main/before-the-grasp">Model &amp; test plan ↗</a>
+    <p class="result"><strong>The drone stays 38.5 cm away.</strong> In this simulation, a 15 g cylinder stays upright 5° off center. Move just 3.4 cm along the arc and the airflow straight ahead tips it over.</p>
+    <p class="followup">On a smoother surface, <strong>221 of 648 positions</strong> passed the model’s pickup check. None were straight ahead.</p>
+    <nav class="flight-links" aria-label="Research sections">
+      <a href="#airflow">See the findings ↓</a>
+      <a href="#placement">Pickup map</a>
+      <a href="#stand">Stand plan</a>
+      <a href="#reproduce">Data &amp; code</a>
       <small>AI-assisted simulation</small>
-    </div>
+    </nav>
+
+    <article class="findings" aria-label="Before the grasp research findings">
+      <section id="airflow">
+        <p class="eyebrow">01 · The airflow</p>
+        <h2>Why does a sideways move matter?</h2>
+        <div class="split">
+          <figure>
+            <img src="./assets/outwash.svg" width="480" height="542" alt="Top view of measured outward airflow. Four fast jets line up roughly with the drone’s axes. The points at 0° sit in the forward jet. The points at 30° sit between jets.">
+            <figcaption>Adapted from <a href="#credit">Wolf et al., Fig. 20b</a>. The drone faces right. Dark gaps mark unreadable colors. The aircraft symbol covers the excluded center.</figcaption>
+          </figure>
+          <div>
+            <p>My starting question was how much force a rotor puts on a nearby object. For pickup, I also need to know <strong>where that force is strongest.</strong></p>
+            <p>Wolf and colleagues measured air moving out along the floor under a hovering quadcopter. Their map shows four strong jets. If I move the pickup point to one side, it can sit between two jets, even at the same distance.</p>
+            <p>I marked two distances on each line. At <b class="fail">0°</b>, both dots sit in fast air. At <b class="pass">30°</b>, both miss the jet. Could changing the angle help more than extending the gripper?</p>
+          </div>
+        </div>
+        <details>
+          <summary>How I checked the published measurements</summary>
+          <p>I digitized Figure 20b for a 915 g DJI Mavic 2 Pro hovering with its rotor plane 176 mm above the floor. The airspeed slice is 44 mm high, halfway up my cylinder. I used the outward part of the mean radial velocity.</p>
+          <p>I verified the source PDF against its saved checksum, checked the 11 legend colors on a second row and audited <a href="./source/research/field_audit.csv" download>12 locations</a>. Each color represents a speed range scaled by 4.9 m/s. The highest band starts at 6.86 m/s and has no upper bound. Unmatched colors stay unknown.</p>
+          <p>The researchers measured the airflow. I used it to model how an object might respond. The aircraft, gripper and cylinder together could produce a different wake.</p>
+        </details>
+      </section>
+
+      <section id="motion">
+        <p class="eyebrow">02 · The simulation</p>
+        <h2>When does the cylinder tip?</h2>
+        <p>The animation joins 12 hover readings. On a high-grip pad, the cylinder can pivot on its rim before sliding. The last two readings fall on opposite sides of its <strong>66.9 millinewton tipping limit.</strong></p>
+        <div class="split plot-row">
+          <figure>
+            <img src="./assets/force.svg" width="480" height="253" alt="For the 12 positions at 385 mm, every estimated force range is below 66.9 millinewtons until the final sample at 0°.">
+            <figcaption>Each bar spans the force range for one color on the map. The 5° spacing limits how precisely I can locate the change.</figcaption>
+          </figure>
+          <div class="paired">
+            <div><b class="pass">5° off center · Upright</b>
+              <strong>50.7–61.4 mN</strong>
+              <span>Airspeed of 4.90–5.39 m/s</span></div>
+            <div><b class="fail">0° straight ahead · Tips</b>
+              <strong>85.7–99.4 mN</strong>
+              <span>Airspeed of 6.37–6.86 m/s</span></div>
+          </div>
+        </div>
+        <p><strong>What if I’m 5 mm off?</strong> The film uses the exact center point. Within 5 mm of the 5° stop, some readings span the tipping limit and others are missing. I can’t confidently call that wider area stable.</p>
+        <details>
+          <summary>The force calculation and the slow-motion fall</summary>
+          <p>The cylinder is 40 mm wide and 88 mm tall. Its weight resists a turn about the bottom rim with a 20 mm lever arm. The wind pushes halfway up, with a 44 mm lever arm. At the tipping limit the two moments balance.</p>
+          <dl class="math">
+            <div><dt>Drag</dt><dd>½ × air density × drag coefficient × face area × speed²</dd></div>
+            <div><dt>Tip limit</dt><dd>Weight × 20 / 44 = 66.9 mN, reached at 5.63 m/s</dd></div>
+            <div><dt>Slide limit</dt><dd>Weight × 0.80 = 117.7 mN on the high-grip pad</dd></div>
+          </dl>
+          <p>I assumed air density of 1.20 kg/m³, a drag coefficient of 1, an upright face area of 0.00352 m² and zero lift. The static and sliding friction coefficients for the film are 0.80 and 0.60.</p>
+          <p>For the fall, the model holds the air speed at 6.615 m/s, the midpoint of the final range. It updates the exposed area, relative speed, rotation, floor contact and slip 4,800 times per second. The center of mass passes over the rim at 0.158 s. The side hits the pad at 0.255 s. Using the two speed limits gives impacts from 0.238 to 0.276 s.</p>
+          <p>The fall plays six times slower. The curved flight and glowing air trails illustrate the setup. The model uses steady hover data and leaves out gusts, vertical forces and changes in the flow during flight.</p>
+        </details>
+      </section>
+
+      <section id="placement">
+        <p class="eyebrow">03 · Gripper design</p>
+        <h2>Could a shorter gripper work?</h2>
+        <p>For the pickup study I modeled a smoother surface. With a friction coefficient of 0.30, the cylinder can <strong>slide at 44.1 mN</strong>, well before it tips. Either movement could spoil the pickup.</p>
+        <p>I checked nine distances from the drone’s center at 72 angles each. For 15 g, <strong>all nine forward positions failed.</strong> At 30° even the shortest reach, 330 mm, passed.</p>
+        <div class="split scan">
+          <figure>
+            <img src="./assets/placements.svg" width="500" height="500" alt="648 positions for a 15 g cylinder. Orange fails cluster along the four jets. Green passes lie between them. Gray marks unresolved positions.">
+            <figcaption>One tile per pickup point. The rings run from 330 to 418 mm in 11 mm steps. Spokes are 5° apart.</figcaption>
+          </figure>
+          <div>
+            <h3>All 648 positions at 15 g</h3>
+            <dl class="readout">
+              <div><dt class="pass">221</dt><dd><strong>Pass</strong>The object stays put and fits between the jaws across the 5 mm placement tolerance.</dd></div>
+              <div><dt class="fail">133</dt><dd><strong>Fail</strong>At least one point within that tolerance exceeds a limit.</dd></div>
+              <div><dt class="unknown">294</dt><dd><strong>Unresolved</strong>A missing color or a range spanning the limit prevents a decision.</dd></div>
+            </dl>
+          </div>
+        </div>
+        <p>I ranked passing positions by shortest reach, then by how much room they left before motion. At 330 mm, <strong>240° and 295° tied for the largest margin.</strong> A gripper fixed at 45° first passed at 341 mm.</p>
+        <h3>Changing the angle versus adding 44 mm</h3>
+        <p>These are the four dots on the airflow map. Each range estimates the minimum mass needed to stay still. If the cylinder is heavier than the whole range, it passes the force check.</p>
+        <table>
+          <caption>Threshold mass for the four marked pickup positions</caption>
+          <thead><tr><th scope="col">Reach</th><th scope="col">0° · Forward</th><th scope="col">30° · Offset</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">330 mm</th><td class="fail">≥33.77 g</td><td class="pass">4.31–6.20 g</td></tr>
+            <tr><th scope="row">374 mm</th><td class="fail">29.12–33.77 g</td><td class="pass">4.31–6.20 g</td></tr>
+          </tbody>
+        </table>
+        <p>At 30°, moving 44 mm closer kept the same threshold range. At 15 g I can’t give a saving over a forward design because none passed. For <strong>40 g and 60 g</strong> I could make that comparison. Allowing any angle cut the shortest passing reach from 363 to 330 mm, a <strong>33 mm difference.</strong></p>
+        <details>
+          <summary>All seven masses and three mounting choices</summary>
+          <p>Shortest passing reach in millimeters, using the default pickup settings. A dash means no position passed within the search. Reach is the horizontal distance to the pickup point. The arm’s mechanical path remains untested.</p>
+          <table>
+            <caption>Shortest passing reach in millimeters</caption>
+            <thead><tr><th scope="col">Mass</th><th scope="col">Forward</th><th scope="col">Fixed 45°</th><th scope="col">Any angle</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">5 g</th><td>—</td><td>—</td><td>330</td></tr>
+              <tr><th scope="row">10 g</th><td>—</td><td>385</td><td>330</td></tr>
+              <tr class="emphasis"><th scope="row">15 g</th><td>—</td><td>341</td><td>330</td></tr>
+              <tr><th scope="row">20 g</th><td>—</td><td>341</td><td>330</td></tr>
+              <tr><th scope="row">30 g</th><td>—</td><td>341</td><td>330</td></tr>
+              <tr><th scope="row">40 g</th><td>363</td><td>341</td><td>330</td></tr>
+              <tr><th scope="row">60 g</th><td>363</td><td>341</td><td>330</td></tr>
+            </tbody>
+          </table>
+          <p>The complete search compared three mounting choices in 2,268 combinations of mass, friction, drag, placement error, sampled area, image alignment and mounting error. A second calculation checked all <a href="./source/research/physics_search.csv" download>6,804 results</a> against the force and moment limits.</p>
+        </details>
+      </section>
+
+      <section id="uncertainty">
+        <p class="eyebrow">04 · Failure cases</p>
+        <h2>What if I check the whole base?</h2>
+        <p>I checked a 5 mm radius around each target. To account for alignment error, I repeated the check with the map shifted two pixels left, right, up and down.</p>
+        <p>The cylinder itself has a 20 mm radius. When I expanded the check to 25 mm, the 330 mm position at 30° became <strong>unresolved</strong>. The shortest position I could still confirm moved out to <strong>363 mm at 295°.</strong></p>
+        <figure class="ranges">
+          <h3>How many positions pass at 15 g?</h3>
+          <div class="legend"><span class="pass">Pass</span><span class="fail">Fail</span><span class="unknown">Unresolved</span></div>
+          <div class="bar-title"><span>5 mm around the center</span><strong>221 of 648</strong></div>
+          <div class="bar" role="img" aria-label="5 mm radius. 221 pass, 133 fail, 294 unresolved."><i style="flex:221"></i><i style="flex:133"></i><i style="flex:294"></i></div>
+          <div class="bar-title"><span>25 mm including the base</span><strong>35 of 648</strong></div>
+          <div class="bar" role="img" aria-label="25 mm radius. 35 pass, 195 fail, 418 unresolved."><i style="flex:35"></i><i style="flex:195"></i><i style="flex:418"></i></div>
+          <figcaption>Only 35 positions had complete color readings across the larger area, down from 251. A wider check is more likely to hit a gap. This tests nearby speeds without averaging pressure over the cylinder.</figcaption>
+        </figure>
+        <h3>Why I picked 15 g</h3>
+        <p>I picked it after running the search. It was the only one of the seven masses where the 330 mm, 30° position passed and every forward position failed across all nine friction and drag combinations in the 5 mm check.</p>
+        <p>That split was close. The highest threshold at the angled position was 12.10 g. The lowest known forward threshold was 15.29 g, just <strong>0.29 g</strong> above the example cylinder.</p>
+        <p><strong>Even a 2° mounting error matters.</strong> A 64 mm gripper opening leaves 12 mm on each side of the cylinder. At the shortest reach, 2° of misalignment plus 5 mm of position error can shift the jaws by 16.5 mm. That rules out all nine reaches under this tolerance.</p>
+        <details>
+          <summary>What happens if I include lift or change how I read the map?</summary>
+          <p><strong>Lift.</strong> I paired friction coefficients of 0.20, 0.30 and 0.40 with drag coefficients of 0.7, 1.0 and 1.3. In the least favorable pair for the angled design, a centered upward force of about 28.5 mN would erase its margin.</p>
+          <p><strong>Missing colors.</strong> In the 5 mm check, 383 of the 397 incomplete positions had gaps consistent with blended contour edges alone. If I allow those pixels to span both neighboring speed bands, 453 positions pass instead of 221. With the wider 25 mm check, 317 pass instead of 35, including 330 mm at 30°. The headline results keep the exact-color rule.</p>
+        </details>
+      </section>
+
+      <section id="reconstruction">
+        <p class="eyebrow">05 · Machine learning</p>
+        <h2>Could I measure fewer directions?</h2>
+        <p>How little of the map could I use and still pick a good position? I sampled 12, 24 or 48 directions, filled the gaps five ways and saved the choices before checking them against the full map.</p>
+        <p><strong>Two simple methods tied for first.</strong> At 48 directions, both linear interpolation and nearest-neighbor lookup passed all 28 checks. Both chose just two positions, 341 mm out at 240° or 295°.</p>
+        <table class="scores">
+          <caption>Confirmed choices out of 28</caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">12 rays</th><th scope="col">24 rays</th><th scope="col">48 rays</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Linear interpolation</th><td>21</td><td>22</td><td class="pass">28</td></tr>
+            <tr><th scope="row">Nearest neighbor</th><td>7</td><td>14</td><td class="pass">28</td></tr>
+            <tr><th scope="row">Ridge regression</th><td>6</td><td>13</td><td>1</td></tr>
+            <tr><th scope="row">Fourfold pattern</th><td>5</td><td>6</td><td>0</td></tr>
+            <tr><th scope="row">Average per ring</th><td>0</td><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p class="note">Each column combines seven masses and four starting angles, with no extra error allowance. All 28 cases reuse one airflow map.</p>
+        <div class="zoom">
+          <figure>
+            <img src="./assets/pixels.svg" alt="The 104 map pixels needed at 341 mm and 235°. Thirteen orange crosses trace the boundary between two speed bands." width="262" height="262">
+            <figcaption>341 mm · 235°<br>Orange crosses mark 13 of 104 pixels</figcaption>
+          </figure>
+          <div>
+            <h3>How 13 pixels changed the result</h3>
+            <p>At 48 directions, ridge regression picked one spot 27 times. All 27 were unresolved because 13 pixels there fell between legend colors.</p>
+            <p>I kept the exact same choices and let each of those pixels span its two neighboring bands. Ridge went from <strong>1 to 25 passes out of 28</strong>. The three remaining cases all weighed 5 g.</p>
+          </div>
+        </div>
+        <p>Across all 840 comparisons, the same rule turned <strong>203 unresolved choices into passes.</strong> On the stand, I’d measure the air at those boundaries directly before drawing conclusions about which method works best.</p>
+        <details>
+          <summary>Reconstruction error, withheld sectors and refusals</summary>
+          <p>Each sampled direction crosses nine distances. To avoid predicting beyond the measurements, all five methods chose from the same 504 interior positions at 341–407 mm. I withheld one 90° sector at a time to tune the regression and estimate its errors.</p>
+          <p>At 48 directions the average absolute errors on unsampled points were 0.395 color bands for linear interpolation, 0.473 for nearest neighbor and 0.647 for ridge. The separate figure at 88 mm above the floor provided a second reconstruction check under a different hover condition. Only the 44 mm slice was used for pickup decisions.</p>
+          <p>For a stress test, I added each fit’s largest rounded-up error on the withheld sectors. A method could decline to recommend any position. The larger allowance removed the clear failures in this replay, but refusals rose from 33 to 289.</p>
+          <table>
+            <caption>Outcomes across all methods, masses, offsets and sampling budgets</caption>
+            <thead><tr><th scope="col">Decision</th><th scope="col">Base</th><th scope="col">Stress test</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Pass</th><td>151</td><td>57</td></tr>
+              <tr><th scope="row">Fail</th><td>62</td><td>0</td></tr>
+              <tr><th scope="row">Unresolved</th><td>174</td><td>74</td></tr>
+              <tr><th scope="row">No choice</th><td>33</td><td>289</td></tr>
+            </tbody>
+          </table>
+          <p>These checks reuse a figure I had already seen. They show how the methods behave on this map. I’d need independent measurements to know how well they transfer to another flight.</p>
+        </details>
+      </section>
+
+      <section id="stand">
+        <p class="eyebrow">06 · The next experiment</p>
+        <h2>What I’ll check on my stand</h2>
+        <p>I’ve mapped out 144 positions for the film’s high-grip setup. I’ll start by checking the two spots 3.4 cm apart, then randomize the full set of trials. <strong>These are predictions. The observation columns are still blank.</strong></p>
+        <div class="split plan">
+          <figure>
+            <img src="./assets/stand.svg" width="460" height="460" alt="Two rings of 72 predictions each. Diamonds mark tip onset, circles mark below threshold, and squares mark unresolved readings.">
+            <figcaption>Inner ring at 330 mm, outer ring at 385 mm. Each mark uses the center reading only.</figcaption>
+          </figure>
+          <div>
+            <h3>Predicted first motion</h3>
+            <table>
+              <caption>High-grip pad predictions for each planned ring</caption>
+              <thead><tr><th scope="col">Outcome</th><th scope="col">330 mm</th><th scope="col">385 mm</th><th scope="col">Total</th></tr></thead>
+              <tbody>
+                <tr><th scope="row" class="pass">Below limit</th><td>54</td><td>60</td><td>114</td></tr>
+                <tr><th scope="row" class="fail">Tip onset</th><td>8</td><td>6</td><td>14</td></tr>
+                <tr><th scope="row" class="unknown">Unresolved</th><td>10</td><td>6</td><td>16</td></tr>
+              </tbody>
+            </table>
+            <p>Of the 16 uncertain readings, 11 have no exact color match. The other five span the tipping limit.</p>
+            <a class="sheet" href="./source/stand/stand-comparison.csv" download>Download the 144-position sheet ↓</a>
+          </div>
+        </div>
+        <p>First I’ll measure the air without the cylinder at 44 mm above the floor. Then I’ll place the cylinder and record what moves first. If it slides where I predicted a tip, I can check whether the airflow estimate was off or whether the surface offered less grip than I assumed.</p>
+        <p>A stand with a different rotor layout or hover condition needs its own airflow map. I’ll compare the predictions directly only where the setups match.</p>
+      </section>
+
+      <footer id="reproduce">
+        <p class="eyebrow">Reproduce the study</p>
+        <h2>Check the numbers</h2>
+        <p>Start with the notebook to trace a single map reading through the force calculation. The full download includes the search tables, reconstruction results, animation source and stand comparison script.</p>
+        <nav class="resources" aria-label="Study files">
+          <a href="./study.zip" download>Download study files ↓</a>
+          <a href="https://github.com/KamronIlyosov/PHYS-S-12/blob/main/before-the-grasp/source/research/replicate.ipynb">Open notebook ↗</a>
+          <a href="https://github.com/KamronIlyosov/PHYS-S-12/tree/main/before-the-grasp">Code &amp; methods ↗</a>
+          <a href="https://github.com/KamronIlyosov/PHYS-S-12/tree/main/before-the-grasp/source/stand">Stand protocol ↗</a>
+        </nav>
+        <div class="credit" id="credit">
+          <p>Airflow data adapted from <a href="https://doi.org/10.1007/s00348-024-03880-3">Wolf et al. (2024), Figure 20 and Table 1</a>. © C. Christian Wolf, Daniel Schanz, Clemens Schwarz, Alexander Heintz, Johannes Bosbach, Tobias Strübing and Andreas Schröder, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The plots use digitized, masked and recolored measurements. The object model and pickup positions are additions.</p>
+          <p>I used OpenAI Codex to help with the research, calculations, code, graphics, testing and writing. The simulation estimates motion before contact. Physical pickup success remains untested.</p>
+          <a href="#preview">Back to the simulation ↑</a>
+        </div>
+      </footer>
+    </article>
   </main>
 </body>
 </html>

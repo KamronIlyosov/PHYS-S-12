@@ -11,6 +11,23 @@ Can a drone's own airflow knock over the object it's trying to pick up? The prev
 
 For this particular cylinder and pad, gravity resists tipping up to a horizontal load of **66.9 mN** at mid-height. Static friction allows 117.7 mN before sliding. The modeled tipping speed is about 5.63 m/s. The two positions straddle that threshold. Five degrees is the comparison spacing. The angle at which a real object starts moving remains unmeasured.
 
+## Explore the results
+
+The [research page](https://kamronilyosov.github.io/PHYS-S-12/before-the-grasp/#airflow) follows the tipping example with the [placement search](source/research/README.md), [error analysis](source/research/field_sensitivity.json), [sparse reconstruction](source/research/ml_notes.md) and [contour sensitivity test](source/research/edge_check.md). Start with [replicate.ipynb](source/research/replicate.ipynb) for a worked example.
+
+The two setups use the same mass and cylinder dimensions. Only the film and stand worksheet assume the high-grip pad and a point reading. The 648-position search allows 5 mm of error, checks five image registrations and uses a static friction coefficient of 0.30 by default. This gives a lower force limit for sliding than for tipping. A passing result is a candidate for further testing. It does not establish successful pickup.
+
+### Reproduce the figures
+
+From the source directory, install the [research dependencies](source/research/requirements.txt). Use Python 3.12 and the included CSV and NumPy files to redraw the five SVG figures or check them against the supplied versions.
+
+```sh
+python -B figures.py
+python -B figures.py --check
+```
+
+The plots use the masked array in field.npz, the per-position results in physics_candidates.csv and the original blank stand worksheet. Use a separate copy for any observations. The map shows the published velocity bands on a circular crop. The aircraft symbols are schematic and the placement rings are spaced for legibility. The force bars show band limits. They do not estimate statistical confidence.
+
 ## What the film shows
 
 The page plays a precomputed simulation. The source data are a published hover map for a 915 g quadcopter, 176 mm rotor height and 44 mm measurement height. [The flight code](source/preview/flight.js) checks 12 nominal center samples from 55° down to 0°. It takes the first tipping prediction into [a two-dimensional rigid-body calculation](source/preview/tip.js). The last move is shown in close-up. The fall is slowed by a factor of six.

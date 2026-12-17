@@ -1,0 +1,212 @@
+/* The portfolio and the one-button player own the opening. */
+.flight-preview.page {
+  max-width: calc(clamp(780px, 103svh, 890px) + 2 * var(--pad));
+  --pass: #6bdebf;
+  --fail: #ffa073;
+  --unknown: #b5b5c4;
+}
+.flight-preview p.page-sub { max-width: 46em; }
+.flight-preview :where(section, footer, .credit), #preview { scroll-margin-top: 80px; }
+.flight-preview a:focus-visible, .flight-preview summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+.findings {
+  margin-top: clamp(34px, 4vw, 54px);
+  --body: #c2c2ce;
+  --space: clamp(22px, 2.8vw, 34px);
+  --size: clamp(16px, 1.4vw, 17.5px);
+  font-variant-numeric: tabular-nums;
+}
+.findings section, .findings footer {
+  padding: clamp(36px, 4vw, 54px) 0;
+  border-top: 1px solid var(--border-strong);
+}
+.findings p {
+  margin: 0 0 1em;
+  max-width: 73ch;
+  font-size: var(--size);
+  color: var(--body);
+  line-height: 1.62;
+}
+.findings .eyebrow {
+  margin: 0 0 12px;
+  font-size: 12px;
+  letter-spacing: .15em;
+  color: var(--accent);
+}
+.findings h2 {
+  font-size: clamp(29px, 3.5vw, 40px);
+  letter-spacing: -.028em;
+  line-height: 1.14;
+  margin: 0 0 22px;
+  text-wrap: balance;
+}
+.findings h3 {
+  margin: 36px 0 12px;
+  font-size: clamp(20px, 2.3vw, 23px);
+  line-height: 1.3;
+  letter-spacing: -.016em;
+}
+.findings h3:first-child, .findings .split h3 { margin-top: 0; }
+.findings p:last-child, .findings figure { margin: 0; }
+.findings a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.findings .split, .findings .zoom {
+  display: grid;
+  grid-template-columns: 1.11fr 1fr;
+  gap: var(--space);
+  align-items: center;
+  margin: var(--space) 0;
+}
+.findings .scan, .findings .plot-row { grid-template-columns: 1.23fr 1fr; }
+.findings .plot-row { gap: 7%; }
+.findings .plan { grid-template-columns: .94fr 1fr; }
+.findings .zoom { grid-template-columns: 30% 1fr; }
+.findings .split > *, .findings .zoom > * { min-width: 0; }
+.findings figure img {
+  width: 100%;
+  max-width: 500px;
+  height: auto;
+  border: 0;
+  margin: auto;
+  border-radius: 0;
+  background: none;
+}
+.findings .zoom img { max-width: 212px; }
+.findings .zoom figcaption { text-align: center; }
+.findings .note, .findings figcaption, .findings .credit p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  margin: 14px 0 0;
+}
+.findings .pass { color: var(--pass); }
+.findings .fail { color: var(--fail); }
+.findings .unknown { color: var(--unknown); }
+.paired > div + div { margin-top: 21px; border-top: 1px solid var(--border); padding-top: 21px; }
+.paired b, .paired span { display: block; font-size: 15px; }
+.paired b { font-weight: 500; }
+.paired strong { display: block; font-size: clamp(24px, 3vw, 32px); line-height: 1.3; margin: 3px 0; letter-spacing: -.027em; }
+.paired span { color: var(--text-dim); }
+.findings dl, .findings dd { margin: 0; }
+.findings dl > div { display: grid; gap: 16px; grid-template-columns: 68px 1fr; padding: 16px 0; }
+.findings dl > div + div { border-top: 1px solid var(--border); }
+.findings dl > div:last-child { padding-bottom: 0; }
+.readout dt { font-size: 33px; font-weight: 600; letter-spacing: -.04em; line-height: 1.16; }
+.readout dd { font-size: 16px; line-height: 1.5; color: var(--body); }
+.readout dd strong { display: block; margin-bottom: 3px; font-size: 17px; }
+.findings details { color: var(--body); border-top: 1px solid var(--border); margin-top: 28px; }
+.findings summary {
+  cursor: pointer;
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 16px 32px 8px 0;
+  list-style: none;
+  position: relative;
+}
+.findings summary::-webkit-details-marker { display: none; }
+.findings summary::after { content: '+'; position: absolute; top: 8px; right: 3px; font-size: 24px; }
+.findings details[open] summary { color: var(--text); margin-bottom: 14px; }
+.findings details[open] summary::after { content: '−'; }
+.findings details p { font-size: 16px; }
+.findings dl.math { margin-bottom: 22px; }
+.findings .math > div { grid-template-columns: 95px 1fr; padding: 10px 0; }
+.math dt { color: var(--text); font-weight: 600; }
+.findings table {
+  font-size: 16px;
+  margin: 20px 0 24px;
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  border-collapse: collapse;
+  line-height: 1.35;
+}
+.findings table:not(.scores) caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.findings .scores { margin: 32px 0 0; }
+.scores caption { text-align: left; font-size: 18px; font-weight: 600; padding-bottom: 10px; }
+.findings th, .findings td { padding: 12px 7px; text-align: right; border: none; border-bottom: 1px solid var(--border); }
+.findings th { font: inherit; font-weight: 500; letter-spacing: normal; text-transform: none; background: none; }
+.findings th:first-child { text-align: left; padding-left: 0; }
+.findings :is(td, th):last-child { padding-right: 0; }
+.findings thead th { font-size: .9em; color: var(--text-dim); border-color: var(--border-strong); }
+.findings .emphasis, .findings .scores .pass { color: var(--pass); font-weight: 600; }
+.findings .emphasis :is(td, th) { color: inherit; }
+.findings .plan table { font-size: 15px; margin-top: 14px; }
+.findings .plan p { font-size: 16px; }
+.findings .ranges { margin-block: 34px; }
+.legend, .bar-title, .resources { display: flex; gap: 20px; flex-wrap: wrap; }
+.legend { font-size: 14px; }
+.legend span::before {
+  content: '';
+  display: inline-block;
+  background: currentColor;
+  width: .68em;
+  height: .68em;
+  border-radius: 2px;
+  margin-right: 7px;
+}
+.legend .unknown::before { background: #666779; }
+.bar-title { justify-content: space-between; font-size: 16px; gap: 6px; margin: 22px 0 7px; }
+.bar { width: 100%; display: flex; gap: 2px; height: 18px; border-radius: 3px; overflow: hidden; }
+.bar i { background: var(--pass); }
+.bar i:nth-child(2) { background: var(--fail); }
+.bar i:last-child { background: #666779; }
+.resources { gap: 12px 26px; }
+.credit { margin: 34px 0 0; border-top: 1px solid var(--border); padding-top: 12px; }
+.credit > a { display: inline-block; margin-top: 24px; }
+@media (min-width: 701px) and (max-width: 860px) {
+  .findings .split { grid-template-columns: 1fr 1fr; }
+  .findings .plan { grid-template-columns: .85fr 1.15fr; }
+  .findings .plan table { font-size: 14px; }
+  .readout dd { font-size: 15px; }
+  .findings .readout > div { grid-template-columns: 56px 1fr; gap: 12px; }
+}
+@media (max-width: 700px) {
+  .flight-preview .flight-links { gap: 10px 14px; }
+  .findings .plot-row { gap: var(--space); }
+  .flight-preview .flight-links small { width: auto; margin-left: 0; }
+  .findings .split { grid-template-columns: minmax(0, 1fr); }
+  .findings .eyebrow { font-size: 11px; }
+  .findings h2 { margin-bottom: 18px; }
+  .findings .zoom { grid-template-columns: 1fr; gap: 20px; }
+  .findings .zoom img { max-width: 175px; }
+  .findings .zoom figcaption { margin-top: 6px; }
+  .findings .split img { max-width: 400px; }
+  .paired { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+  .paired > div + div { border: 0; margin: 0; padding: 0; }
+  .paired b, .paired span { font-size: clamp(12px, 3.4vw, 15px); }
+  .paired strong { font-size: clamp(16px, 4.65vw, 24px); }
+  .findings .readout > div { grid-template-columns: 58px 1fr; }
+  .readout dt { font-size: 30px; }
+  .findings table, .findings .plan table { font-size: clamp(13px, 3.65vw, 16px); }
+  .findings th, .findings td { padding: 12px 4px; }
+  .findings .scores thead th { white-space: nowrap; }
+  .findings .scores caption { font-size: 16px; }
+  .findings .note, .findings figcaption, .findings .credit p { font-size: 13.5px; }
+  .findings .math > div { grid-template-columns: 74px 1fr; gap: 10px; }
+  .legend, .bar-title { font-size: 14px; }
+  .resources { flex-direction: column; }
+}
+@media (max-width:405px) {
+  .flight-preview .flight-links { display: grid; grid-template-columns: auto 1fr; column-gap: 28px; }
+  .flight-preview .flight-links small { grid-column: 1 / -1; }
+}
+@media (max-width:360px) {
+  .findings table, .findings .plan table { font-size: 12.5px; }
+  .bar-title { font-size: 13px; }
+  .legend { gap: 10px; }
+  .paired { grid-template-columns: 1fr; }
+  .paired b, .paired span { font-size: 14px; }
+  .paired strong { font-size: 23px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

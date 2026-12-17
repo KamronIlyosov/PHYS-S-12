@@ -100,4 +100,4 @@ The project builds on a student’s question about rotor airflow and friction du
 
 ### Additional check on contour edges
 
-After scoring, run `python edge_check.py` or `python edge_check.py wolf.pdf` to reproduce the effect of the alternative edge treatment on all 840 choices. See [the comparison](edge_check.md) and [the 840 decisions](edge_check.csv). The browser’s color edge switch changes only the scoring of the frozen recommendations. The primary placement search always uses exact colors.
+After scoring, run `python edge_check.py` or `python edge_check.py wolf.pdf` to reproduce the effect of the alternative edge treatment on all 840 choices. See [the comparison](edge_check.md) and [the 840 decisions](edge_check.csv). The alternative edge rule changes only the scoring of the frozen recommendations in that comparison. The primary placement search always uses exact colors.

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 480 253" font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Arial, sans-serif">
+<title>Estimated drag ranges for the 12 hover positions, 55 to 0 degrees</title>
+<text x="2" y="17" font-size="16" font-weight="600" fill="#ededf0" text-anchor="start">Horizontal force (mN)</text>
+<text x="32" y="225.0" font-size="14" font-weight="500" fill="#b5b5c1" text-anchor="end">0</text>
+<path d="M42 220.0H473" stroke="#383844"/>
+<text x="32" y="181.8" font-size="14" font-weight="500" fill="#b5b5c1" text-anchor="end">25</text>
+<path d="M42 176.75H473" stroke="#383844"/>
+<text x="32" y="138.5" font-size="14" font-weight="500" fill="#b5b5c1" text-anchor="end">50</text>
+<path d="M42 133.5H473" stroke="#383844"/>
+<text x="32" y="52.0" font-size="14" font-weight="500" fill="#b5b5c1" text-anchor="end">100</text>
+<path d="M42 47.0H473" stroke="#383844"/>
+<path d="M42 104.29H473" stroke="#be93ff" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="48" y="95.3" font-size="16" font-weight="600" fill="#be93ff" text-anchor="start">Tipping limit  66.9 mN</text>
+<path d="M60 177.01V188.42" stroke="#6bdebf" stroke-width="11"/>
+<text x="60" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">55°</text>
+<path d="M96 163.85V177.01" stroke="#6bdebf" stroke-width="11"/>
+<text x="96" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">50°</text>
+<path d="M132 177.01V188.42" stroke="#6bdebf" stroke-width="11"/>
+<text x="132" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">45°</text>
+<path d="M168 177.01V188.42" stroke="#6bdebf" stroke-width="11"/>
+<text x="168" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">40°</text>
+<path d="M204 177.01V188.42" stroke="#6bdebf" stroke-width="11"/>
+<text x="204" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">35°</text>
+<path d="M240 188.42V198.07" stroke="#6bdebf" stroke-width="11"/>
+<text x="240" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">30°</text>
+<path d="M276 177.01V188.42" stroke="#6bdebf" stroke-width="11"/>
+<text x="276" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">25°</text>
+<path d="M312 177.01V188.42" stroke="#6bdebf" stroke-width="11"/>
+<text x="312" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">20°</text>
+<path d="M348 148.94V163.85" stroke="#6bdebf" stroke-width="11"/>
+<text x="348" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">15°</text>
+<path d="M384 132.27V148.94" stroke="#6bdebf" stroke-width="11"/>
+<text x="384" y="244" font-size="15" font-weight="500" fill="#b5b5c1" text-anchor="middle">10°</text>
+<path d="M420 113.85V132.27" stroke="#6bdebf" stroke-width="11"/>
+<text x="420" y="244" font-size="15" font-weight="500" fill="#ededf0" text-anchor="middle">5°</text>
+<path d="M456 48.06V71.74" stroke="#ffa073" stroke-width="11"/>
+<text x="456" y="244" font-size="15" font-weight="500" fill="#ededf0" text-anchor="middle">0°</text>
+</svg>
